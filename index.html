@@ -79,7 +79,7 @@ footer{margin-top:28px;text-align:center;font-size:13px}
 <script>
 // ===== 設定區：換卡片只改這裡 =====
 // [id, 卡名, 稀有度, 示意圖示, 分類, 一句話, 圖片路徑(選填，例如 'cards/001.png')]
-const PACK_IMG='';  // 卡包封面圖，留空就用小花
+let PACK_IMG='';  // 自動讀取 cards/pack.* 作為卡包封面
 const RARITY={N:{rate:48,pt:2},R:{rate:30,pt:5},SR:{rate:13,pt:15},SSR:{rate:6,pt:50},UR:{rate:2.4,pt:150},LR:{rate:.6,pt:400}};
 const CARDS=[
 ['n1','今晚九點見','N','moon','日常','大概九點，大概啦。'],['n2','開台準備中','N','mic','直播','麥克風測試，聽得到嗎？'],['n3','熱茶補給','N','cup','日常','先喝一口再解謎。'],['n4','耳機戴好','N','mic','直播','恐怖遊戲請戴耳機。'],['n5','存檔一下','N','key','解謎','沒存檔的人才知道痛。'],['n6','聊天室招手','N','chat','直播','晚安，你來啦。'],['n7','小花貼紙','N','flower','貼紙','貼在筆記本角落。'],['n8','糖果貼紙','N','candy','貼紙','甜的，不能吃。'],
@@ -89,6 +89,23 @@ const CARDS=[
 ['ur1','菓花盛放','UR','flower','特別','開得剛剛好。'],['ur2','1009 生日祭','UR','crown','紀念','這一天要一起過。'],
 ['lr1','永遠的觀眾席','LR','chat','特別','最前排留給你。'],['lr2','滿開之夜','LR','flower','特別','傳說中的那一張。']
 ].map(([id,name,r,icon,kind,text,img],i)=>({id,name,r,icon,kind,text,img,no:String(i+1).padStart(3,'0')}));
+
+// 自動依卡號尋找圖片；支援 PNG、JPG、JPEG、WEBP、GIF
+const IMAGE_EXTENSIONS=['png','jpg','jpeg','webp','gif'];
+function imageExists(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=src;});}
+async function findCardImage(name){
+  for(const ext of IMAGE_EXTENSIONS){
+    const src=`./cards/${name}.${ext}`;
+    if(await imageExists(src)) return src;
+  }
+  return '';
+}
+async function loadCardImages(){
+  await Promise.all(CARDS.map(async card=>{
+    if(!card.img) card.img=await findCardImage(card.no);
+  }));
+  PACK_IMG=await findCardImage('pack');
+}
 const SPECIAL=[['new','新卡確定',60],['sr','SR 以上確定',150],['ssr','SSR 以上確定',500]];
 // ===================================
 const order=Object.keys(RARITY),LADDER=[...order,'XR'];
@@ -198,7 +215,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.act==='export'){const t=$('#io'),m=$('#msg');t.value=JSON.stringify(S);const sel=()=>{t.select();m.textContent='請手動複製上面的文字'};try{navigator.clipboard.writeText(t.value).then(()=>m.textContent='已複製存檔',sel)}catch(x){sel()}}
  else if(d.act==='import'){const m=$('#msg');try{S=clean(JSON.parse($('#io').value));save();m.textContent='匯入完成'}catch(x){m.textContent='讀不懂這段存檔，請確認有完整貼上'}}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();$('#grid').innerHTML=list()}else if(e.target.id==='state'){state=e.target.value;$('#grid').innerHTML=list()}});
-render();
+loadCardImages().then(render);
 </script>
 </body>
 </html>
