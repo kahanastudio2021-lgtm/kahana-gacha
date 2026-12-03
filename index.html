@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff3ef">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>菓花卡包</title>
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="shortcut icon" type="image/png" href="./favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>body{margin:0}</style>
 </head>
 <body>
-<title>菓花卡包</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 /* 版面：手機單欄，頂列 + 底部分頁。配色取自菓花五色 */
 :root{--pink:#ffb6b9;--cream:#fae3d9;--mint:#bbded6;--sky:#8ac6d1;--navy:#355d92;--paper:#fffaf7;--ink:#26426a;--rose:#d9577a;color-scheme:light}
@@ -27,9 +30,9 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .center{text-align:center}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two button{border-radius:14px;line-height:1.35}
 .big{width:100%;margin-top:12px;padding:13px;font-size:18px}
-.pack{width:200px;height:290px;margin:14px auto 0;border:0;border-radius:12px;padding:0;position:relative;overflow:hidden;background:linear-gradient(125deg,var(--pink),#fff0d8 28%,var(--mint) 48%,var(--sky) 66%,#d9c6ee 82%,var(--pink));background-size:260% 100%;box-shadow:0 16px 32px #355d9245;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:float 3.2s ease-in-out infinite,holo 6s linear infinite}
+.pack{width:200px;height:290px;margin:14px auto 0;border:1px solid #ffffffc9;border-radius:12px;padding:0;position:relative;overflow:hidden;background:linear-gradient(105deg,#7894b8 0%,#d8aeb6 3%,var(--pink) 9%,#fff4df 28%,var(--mint) 48%,var(--sky) 68%,#d9c6ee 88%,#8ba4c5 100%);background-size:260% 100%;box-shadow:inset 5px 0 8px #ffffffa8,inset -5px 0 9px #355d9255,inset 0 2px 3px #fff,0 5px 0 #7891b5,0 9px 0 #526f99,0 19px 30px #355d9255,0 28px 38px #355d9226;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:perspective(850px) rotateY(-9deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;animation:float 3.2s ease-in-out infinite,holo 6s linear infinite}
 .pack:before,.pack:after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#fff9 0 4px,#fff2 4px 8px)}.pack:before{top:0}.pack:after{bottom:0}
-.pack svg,.pack img{width:130px;height:130px;object-fit:contain}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
+.pack:hover,.pack:focus-visible{animation-play-state:paused;transform:perspective(850px) rotateY(-3deg) rotateX(1deg) translateY(-5px);box-shadow:inset 5px 0 8px #ffffffb8,inset -5px 0 9px #355d9255,0 7px 0 #7891b5,0 12px 0 #526f99,0 25px 38px #355d9266}.pack:active{transform:perspective(850px) rotateY(0) rotateX(0) translateY(3px);box-shadow:inset 0 3px 10px #355d9233,0 2px 0 #7891b5,0 7px 14px #355d9244}.pack svg,.pack img{width:130px;height:130px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 4px #355d9233)}.pack b,.pack small{position:relative;z-index:1;text-shadow:0 1px 0 #fff9}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
 .pack.tear{animation:shake .25s 3}
 @keyframes float{50%{transform:translateY(-8px)}}@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes holo{to{background-position:260% 0}}@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
@@ -38,7 +41,17 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .UR{--c:repeating-linear-gradient(115deg,#d9577a 0 10px,#f08aa4 10px 14px)}
 .LR,.XR{--c:linear-gradient(120deg,#ffb6b9,#ffe9a8,#bbded6,#8ac6d1,#d6bdf0,#ffb6b9)}
 .LR,.XR{background-size:260% 100%!important}.card.LR,.card.XR{animation:holo 4s linear infinite}.XR.card{box-shadow:0 0 0 3px var(--navy),0 0 18px #ff8fb0}
-.card{position:relative;display:block;width:100%;min-width:0;border:0;border-radius:12px;padding:6px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4}
+.card{position:relative;display:block;width:100%;min-width:0;border:0;border-radius:12px;padding:6px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4;transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-style:preserve-3d;transition:transform .18s ease,filter .18s ease;isolation:isolate;overflow:hidden}
+/* 全息亮膜：彩色折射、白色高光；滑鼠與觸控時依指標位置移動 */
+.card{touch-action:pan-y;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:.2;background:linear-gradient(112deg,transparent 12%,#fff8 27%,#ff9fc955 36%,#fff4 43%,#8ac6d177 51%,#d9b9ff66 59%,transparent 73%);background-size:220% 100%;mix-blend-mode:screen}
+.card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:.28;background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%),#fff 0%,#ffffffd9 7%,#ffffff80 16%,#8ac6d188 29%,#e7a9e988 42%,#ffe7a477 52%,transparent 70%),linear-gradient(115deg,transparent 20%,#ffffffb8 38%,#ffffff20 48%,transparent 66%);mix-blend-mode:screen;transition:opacity .12s ease}
+.card.is-tilting{filter:brightness(1.1) saturate(1.2);transition:transform .045s linear,filter .08s ease}
+.card.is-tilting::before{opacity:.72;background-position:var(--shine-x,50%) 0}
+.card.is-tilting::after{opacity:1}
+.card.XR::before,.card.LR::before{opacity:.42}
+.card.XR::after,.card.LR::after{opacity:.58}
+.card.XR.is-tilting::before,.card.LR.is-tilting::before,.card.XR.is-tilting::after,.card.LR.is-tilting::after{opacity:1}
 .card .in{display:flex;flex-direction:column;background:var(--paper);border-radius:8px;padding:5px;gap:4px}
 .card .top{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}
 .card .top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -126,10 +139,10 @@ const BG={N:'#eef2f6',R:'#dff0f3',SR:'#efe6fa',SSR:'#fff3cd',UR:'#ffe3e4',LR:'#f
 const svg=(i,x='')=>`<svg viewBox="0 0 100 100" ${x} aria-hidden="true">${ICON[i]}</svg>`;
 const $=s=>document.querySelector(s),view=$('#view'),dlg=$('#dlg');
 const KEY='kahana-gacha-v1';
-const fresh=()=>({pts:0,draws:0,own:{},lb:{},fav:{},got:{},mode:'full',sound:true});
+const fresh=()=>({ver:2,pts:0,draws:0,own:{},lb:{},fav:{},got:{},mode:'full',sound:true});
 const num=v=>Number.isFinite(v)&&v>0?Math.floor(v):0;
 function clean(d){if(!d||typeof d.own!='object'||!d.own)throw 0;const s=fresh();s.pts=num(d.pts);s.draws=num(d.draws)||num(d.packs)*5;
- for(const c of CARDS){const n=num(d.own[c.id]);if(!n)continue;s.own[c.id]=n;s.lb[c.id]=Math.min(num(d.lb?.[c.id]),n-1,maxLB(c));if(d.fav?.[c.id])s.fav[c.id]=1}
+ for(const c of CARDS){const raw=num(d.own[c.id]);if(!raw)continue;const oldLevel=Math.min(num(d.lb?.[c.id]),raw-1,maxLB(c));const n=d.ver===2?raw:Math.max(1,raw-oldLevel);s.own[c.id]=n;s.lb[c.id]=oldLevel;if(d.fav?.[c.id])s.fav[c.id]=1}
  for(const a of ACH)if(d.got?.[a[0]])s.got[a[0]]=1;if(['full','sr','skip'].includes(d.mode))s.mode=d.mode;s.sound=d.sound!==false;return s}
 const maxLB=c=>LADDER.length-1-LADDER.indexOf(c.r);
 const count=r=>CARDS.filter(c=>(!r||c.r===r)&&S.own[c.id]).length;
@@ -156,9 +169,11 @@ function roll(min=0,onlyNew=false){const ok=r=>CARDS.some(c=>c.r===r&&(!onlyNew|
  return pick(CARDS.filter(c=>c.r===r&&(!onlyNew||!S.own[c.id])))}
 let tab='抽卡',result=null,busy=false,last='1',filter='全部',state='all',q='',original=false;
 function draw(type){if(busy)return;const sp=SPECIAL.find(s=>s[0]===type);
+ if(type==='10'&&S.pts<100)return;
  if(sp){if(S.pts<sp[2]||(type==='new'&&count()===CARDS.length))return;S.pts-=sp[2]}
+ if(type==='10')S.pts-=100;
  const n=type==='10'?10:1;last=type;
- const got=Array.from({length:n},(_,i)=>{const min=type==='sr'?2:type==='ssr'?3:(n===10&&i===9?1:0),c=roll(min,type==='new'),isNew=!S.own[c.id];S.own[c.id]=(S.own[c.id]||0)+1;if(!isNew)S.pts+=RARITY[c.r].pt;S.draws++;return{c,isNew}});
+ const got=Array.from({length:n},(_,i)=>{const min=type==='sr'?2:type==='ssr'?3:(n===10&&i===9?1:0),c=roll(min,type==='new'),isNew=!S.own[c.id];S.own[c.id]=(S.own[c.id]||0)+1;S.draws++;return{c,isNew}});
  save();const top=Math.max(...got.map(g=>order.indexOf(g.c.r)));
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,play=!still&&(S.mode==='full'||(S.mode==='sr'&&top>=2));
  const done=()=>{busy=false;result=got;tab='抽卡';render();scrollTo(0,0);beep(top)};
@@ -172,20 +187,22 @@ const PAGES={
   return `<div class="center">${one?`<div style="margin-top:14px">${full(h.c,h.isNew?'NEW':'')}</div><div class="row" style="margin-top:12px"><button data-id="${h.c.id}">詳細資料</button>${share(h.c)}</div>`:`<h2>10 連結果</h2><div>新卡 ${result.filter(g=>g.isNew).length} 張</div><div class="ten">${result.map((g,i)=>mini(g.c,g.isNew?'NEW':'',frame(g.c),i)).join('')}</div><div>點卡片看詳細資料</div>`}
   <button class="main big" data-draw="${last}" ${can(last)?'':'disabled'}>再抽一次</button><button class="big" data-act="back">回卡包</button></div>`}
  return `<div class="center"><h2>撕開卡包，收集菓花</h2><button class="pack" data-draw="1" aria-label="撕開卡包">${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b><small>VOL.01 ・ ${CARDS.length} 種</small></button>
- <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10">10 連抽<br><small>免費・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
+ <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}<div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
- <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>重複得點</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>保底抽只在符合條件的稀有度中依比例抽出。</small></div>`},
+ <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small></div>`},
+'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>0);return `<h2>卡片分解</h2><div class="panel"><b>分解規則</b><p>每次分解 1 張，依稀有度獲得點數。最後 1 張不可分解；限界突破也會實際扣除 1 張持有卡。</p><p>目前點數：<b>${S.pts}</b></p></div>${owned.length?`<div class="grid">${owned.map(c=>`<div>${mini(c,`×${S.own[c.id]}`)}<div class="center"><small>分解 +${RARITY[c.r].pt} 點</small><br><button data-id="${c.id}">查看／分解</button></div></div>`).join('')}</div>`:'<p>目前還沒有持有的卡片。</p>'}`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
  <div class="tools"><select id="state" aria-label="狀態">${[['all','全部狀態'],['own','已收集'],['miss','未收集'],['dup','可突破'],['fav','我的收藏']].map(([k,n])=>`<option value="${k}" ${state===k?'selected':''}>${n}</option>`).join('')}</select><input id="q" placeholder="搜尋卡名或編號" aria-label="搜尋" value="${q.replace(/[&"<]/g,'')}"></div><div class="grid" id="grid">${list()}</div>`},
 '成就'(){const n=ACH.filter(a=>S.got[a[0]]).length;return `<h2>成就 ${n} / ${ACH.length}</h2>${bar(n,ACH.length)}${ACH.map(([name,d,v,m,p])=>{const done=S.got[name],ready=!done&&v()>=m;return `<div class="panel ach"><div><b>${done?'✓ ':''}${name}</b><br>${d}${done?'':`<br>${bar(Math.min(v(),m),m)}<small>${Math.min(v(),m)} / ${m}</small>`}</div><div class="center">+${p} 點<br>${ready?`<button class="main" data-claim="${name}">領取</button>`:done?'<small>已領取</small>':''}</div></div>`}).join('')}`},
 '存檔'(){return `<h2>存檔搬家</h2><div class="panel"><p>換手機或瀏覽器前，先把存檔文字複製起來。</p><textarea id="io" aria-label="存檔文字" placeholder="按「產生並複製」，或把舊存檔貼在這裡"></textarea><div class="row"><button data-act="export">產生並複製</button><button data-act="import">匯入（覆蓋目前進度）</button></div><div id="msg" role="status"></div></div>`}};
-const can=k=>{const s=SPECIAL.find(x=>x[0]===k);return !s||(S.pts>=s[2]&&!(k==='new'&&count()===CARDS.length))};
+const can=k=>{if(k==='10')return S.pts>=100;const s=SPECIAL.find(x=>x[0]===k);return !s||(S.pts>=s[2]&&!(k==='new'&&count()===CARDS.length))};
 function render(){const ready=ACH.some(a=>!S.got[a[0]]&&a[2]()>=a[3]);$('#nav').innerHTML=Object.keys(PAGES).map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${k}${k==='成就'&&ready?' ●':''}</button>`).join('');view.innerHTML=PAGES[tab]();save()}
 
-function detail(id){const c=CARDS.find(c=>c.id===id),l=S.lb[id]||0,spare=S.own[id]-1-l,f=frame(c),max=l>=maxLB(c);
- dlg.innerHTML=`<div style="position:sticky;top:0;z-index:2;text-align:right;height:0"><button data-act="close" aria-label="關閉">✕</button></div><div style="padding-top:44px">${full(c,'',original?c.r:f)}</div><div class="stats" style="margin-top:12px"><div>持有<b>${S.own[id]} 張</b></div><div>可用同名卡<b>${spare} 張</b></div><div>目前卡框<b>${f}</b></div></div>
+function detail(id){const c=CARDS.find(c=>c.id===id);if(!c)return;const l=S.lb[id]||0,spare=Math.max(0,(S.own[id]||0)-1),f=frame(c),max=l>=maxLB(c),canDismantle=(S.own[id]||0)>1;
+ dlg.innerHTML=`<div style="position:sticky;top:0;z-index:2;text-align:right;height:0"><button data-act="close" aria-label="關閉">✕</button></div><div style="padding-top:44px">${full(c,'',original?c.r:f)}</div><div class="stats" style="margin-top:12px"><div>持有<b>${S.own[id]||0} 張</b></div><div>可用同名卡<b>${spare} 張</b></div><div>目前卡框<b>${f}</b></div></div>
  ${l?`<div class="row" style="margin-top:8px"><button data-look="0" data-card="${id}" aria-pressed="${!original}">升階特效</button><button data-look="1" data-card="${id}" aria-pressed="${original}">原版卡面</button></div>`:''}
  <div class="panel center"><b>限界突破</b><br><small>消耗 1 張同名卡，卡框升 1 階。機率與圖鑑稀有度不變。</small><div class="ladder">${LADDER.map((r,i)=>`<span class="${r} ${i>=LADDER.indexOf(c.r)&&i<=LADDER.indexOf(f)?'on':''}">${r}</span>`).join('')}</div>${max?'已達 XR':`<button class="main" data-lb="${id}" ${spare>0?'':'disabled'}>突破 → ${LADDER[LADDER.indexOf(f)+1]}</button>`}</div>
+ <div class="panel center"><b>卡片分解</b><br><small>分解 1 張可獲得 ${RARITY[c.r].pt} 點；最後 1 張不可分解。</small><br><button data-dismantle="${id}" ${canDismantle?'':'disabled'}>分解 1 張（+${RARITY[c.r].pt} 點）</button></div>
  <div class="row" style="margin-top:10px"><button data-img="${id}">存卡圖</button>${share(c)}<button data-fav="${id}" aria-pressed="${!!S.fav[id]}">${S.fav[id]?'♥ 已收藏':'♡ 收藏'}</button></div><div id="shot" class="center" role="status"></div>`;
  if(!dlg.open)dlg.showModal()}
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
@@ -198,6 +215,15 @@ async function cardImage(id){const c=CARDS.find(c=>c.id===id),box=$('#shot');try
  x.fillStyle='#26426a';x.font='bold 40px Huninn,sans-serif';x.fillText(c.name,40,80);x.textAlign='right';x.fillText(original?c.r:frame(c),560,80);x.textAlign='left';x.font='28px Huninn,sans-serif';x.fillText(c.text,40,690);x.font='22px Huninn,sans-serif';x.fillText('KAHANA ・ No.'+c.no+' ・ @kahana_vt',40,790);
  box.innerHTML=`<img class="out" alt="${c.name} 卡圖" src="${cv.toDataURL()}">長按圖片（電腦按右鍵）即可儲存`}catch(e){box.textContent='卡圖產生失敗，請改用手機截圖'}}
 
+// 卡片傾斜時的亮面反光（滑鼠、觸控板與支援 Pointer Events 的觸控螢幕）
+function tiltCard(e){const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();if(!r.width||!r.height)return;const px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));c.style.setProperty('--tilt-x',`${(px-.5)*12}deg`);c.style.setProperty('--tilt-y',`${(.5-py)*12}deg`);c.style.setProperty('--shine-x',`${px*100}%`);c.style.setProperty('--shine-y',`${py*100}%`);c.classList.add('is-tilting')}
+function resetTilt(e){const c=e.target.closest('.card');if(!c)return;c.style.setProperty('--tilt-x','0deg');c.style.setProperty('--tilt-y','0deg');c.classList.remove('is-tilting')}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.buttons)return;tiltCard(e)});
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tiltCard(e)});
+document.addEventListener('pointerleave',resetTilt,true);
+document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')resetTilt(e)});
+document.addEventListener('pointercancel',resetTilt);
+
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;result=null;render();scrollTo(0,0)}
  else if(d.draw)draw(d.draw)
@@ -206,7 +232,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.claim){const a=ACH.find(a=>a[0]===d.claim);if(!S.got[a[0]]&&a[2]()>=a[3]){S.got[a[0]]=1;S.pts+=a[4];beep(1);render()}}
  else if(d.id){original=false;detail(d.id)}
  else if(d.look){original=d.look==='1';detail(d.card)}
- else if(d.lb){const c=CARDS.find(c=>c.id===d.lb),l=S.lb[c.id]||0;if(l<maxLB(c)&&S.own[c.id]-1-l>0){S.lb[c.id]=l+1;original=false;beep(2);render();detail(c.id)}}
+ else if(d.lb){const c=CARDS.find(c=>c.id===d.lb),l=S.lb[c.id]||0;if(c&&l<maxLB(c)&&(S.own[c.id]||0)>1){S.own[c.id]--;S.lb[c.id]=l+1;save();original=false;beep(2);render();detail(c.id)}}
+ else if(d.dismantle){const c=CARDS.find(c=>c.id===d.dismantle);if(c&&(S.own[c.id]||0)>1&&confirm(`確定分解「${c.name}」1 張？將獲得 ${RARITY[c.r].pt} 點。`)){S.own[c.id]--;S.pts+=RARITY[c.r].pt;save();render();detail(c.id)}}
  else if(d.fav){S.fav[d.fav]?delete S.fav[d.fav]:S.fav[d.fav]=1;render();detail(d.fav)}
  else if(d.img)cardImage(d.img)
  else if(d.act==='close')dlg.close();
