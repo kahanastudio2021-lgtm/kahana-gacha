@@ -217,7 +217,9 @@ function draw(type){if(busy)return;const sp=SPECIAL.find(s=>s[0]===type);
  save();const top=Math.max(...got.map(g=>order.indexOf(g.c.r)));
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,play=!still&&(S.mode==='full'||(S.mode==='sr'&&top>=2));
  const done=()=>{busy=false;result=got;tab='抽卡';render();scrollTo(0,0);beep(top)};
- if(!play)return done();busy=true;result=null;tab='抽卡';render();scrollTo(0,0);$('.pack').classList.add('tear');setTimeout(done,750)}
+ if(!play)return done();busy=true;result=null;tab='抽卡';render();scrollTo(0,0);
+ const pack=$('.pack');if(pack){const glow=['glow-n','glow-r','glow-sr','glow-ssr','glow-ur','glow-lr'][top]||'glow-xr';pack.classList.add('tear',glow);pack.style.setProperty('--reveal-color',['#b9c7d8','#8ccbd2','#b69be8','#e7bd69','#e98a9e','#f3e6ad'][top]||'#e8f4ff');}
+ setTimeout(done,900)}
 
 function list(){const l=CARDS.filter(c=>(filter==='全部'||c.r===filter)&&(!q||c.name.includes(q)||c.no.includes(q))&&(state==='all'||(state==='own'&&S.own[c.id])||(state==='miss'&&!S.own[c.id])||(state==='dup'&&S.own[c.id]-1-(S.lb[c.id]||0)>0)||(state==='fav'&&S.fav[c.id])));
  return l.length?l.map(c=>S.own[c.id]?mini(c,S.own[c.id]>1?'×'+S.own[c.id]:''):`<div class="miss">？<small>${c.r} No.${c.no}</small></div>`).join(''):'<p>這個條件下沒有卡片。</p>'}
@@ -287,5 +289,173 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();$('#grid').innerHTML=list()}else if(e.target.id==='state'){state=e.target.value;$('#grid').innerHTML=list()}});
 loadCardImages().then(render);
 </script>
+
+<style id="kahana-collector-finish">
+/* Kahana Collector Edition — restrained pearl foil, engraved borders, and premium pack finish */
+:root{
+ --foil-gold:#c9ad78;--foil-champagne:#f2e4c5;--foil-silver:#d9e3e8;
+ --deep-ink:#263b59;--pearl:#fffdf9;--rose-metal:#d9aeb7;
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 18%,#fffdf4b8 0%,transparent 35%),
+  radial-gradient(ellipse at 88% 26%,#d9e9ed88 0%,transparent 34%),
+  radial-gradient(ellipse at 52% 88%,#f4dfe688 0%,transparent 38%),
+  linear-gradient(125deg,#f8f4ee,#e8eff0 34%,#f5e9e9 66%,#f7f1e7) fixed;
+ background-size: auto,auto,auto,260% 260%;
+}
+@keyframes pearlDrift{
+  0%,100%{background-position:0 0,0 0,0 0,0% 50%}
+  50%{background-position:2% 1%, -2% 2%,1% -1%,100% 50%}
+}
+body{animation:pearlDrift 30s ease-in-out infinite}
+.card{
+ border:1px solid #fff;
+ border-radius:15px;
+ padding:8px;
+ background:
+  linear-gradient(135deg,#fff 0%,#e9d7ad 12%,#fffaf0 24%,#c8d9df 42%,#fff 55%,#e4c6cc 74%,#fffaf0 88%,#b8cbd1 100%);
+ box-shadow:
+  0 12px 24px #263b5926,
+  0 3px 7px #263b5918,
+  inset 0 0 0 1px #ffffffd9,
+  inset 0 0 0 3px #c9ad7844,
+  inset 0 0 18px #ffffffb0;
+}
+.card::before{
+ inset:2px;border:1px solid #fff9;border-radius:12px;
+ opacity:.42;
+ background:
+  linear-gradient(112deg,transparent 8%,#fff 22%,#f4e5c8a8 29%,transparent 38%,#d6e8ed88 53%,#fff9 61%,transparent 76%),
+  repeating-linear-gradient(135deg,#ffffff08 0 2px,#b99c6b0a 2px 3px);
+ background-size:220% 100%,auto;
+}
+.card::after{
+ opacity:.2;
+ background:
+  radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%),#fff 0%,#fff9 12%,#e8d8b488 28%,#dcebf088 42%,transparent 68%),
+  linear-gradient(120deg,transparent 25%,#fff9 42%,transparent 58%);
+}
+.card .in{
+ border:1px solid #d7c7a6;
+ border-radius:9px;
+ background:linear-gradient(145deg,#fffefa 0%,#fffdf8 46%,#edf3f1 100%);
+ box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #d8c8a855,inset 0 1px 8px #fff;
+}
+.card .top{
+ color:#344965;
+ letter-spacing:.025em;
+}
+.card .tag{
+ border:1px solid #c9ad786e;
+ background:linear-gradient(135deg,#fffdf8,#efe5d3);
+ color:#66553c;
+ box-shadow:inset 0 1px 0 #fff;
+}
+.card .art{
+ border:1px solid #c9ad78;
+ border-radius:5px;
+ box-shadow:0 2px 7px #273b591c,inset 0 0 0 2px #ffffffb8;
+}
+.card .no{
+ color:#75664e;
+ border-top:1px solid #c9ad7866;
+ letter-spacing:.09em;
+}
+.card .brand-mark{
+ color:#344965;
+ text-shadow:0 1px 0 #fff,0 0 5px #fff;
+}
+.card .brand-mark .brand-fallback{
+ background:linear-gradient(135deg,#263f60 0%,#8da7b4 48%,#d4b77f 100%);
+ border:1px solid #fff;
+ box-shadow:0 1px 4px #263b5933;
+}
+.card.XR{
+ box-shadow:0 12px 26px #263b5930,0 0 0 1px #d8bf8c,0 0 0 3px #fff,0 0 0 4px #b89b68,0 0 22px #d7c18b66,inset 0 0 0 1px #fff;
+}
+.card.LR{
+ box-shadow:0 10px 24px #263b592b,0 0 0 1px #d9c4a0,0 0 0 3px #fff,inset 0 0 0 1px #fff;
+}
+.pack{
+ width:208px;height:306px;border-radius:13px;
+ border:1px solid #fff;
+ background:
+  linear-gradient(105deg,transparent 0%,#ffffffaa 8%,transparent 17%),
+  linear-gradient(120deg,#dce8e5 0%,#fdf9ef 18%,#cbd9df 36%,#f4e5e4 54%,#fffaf0 72%,#c9d9d5 100%);
+ box-shadow:
+  0 22px 36px #263b5928,
+  0 6px 12px #263b5918,
+  inset 0 1px 5px #fff,
+  inset 0 0 0 2px #ffffffb8,
+  inset 0 0 0 5px #c9ad7838;
+}
+.pack:before,.pack:after{
+ height:24px;
+ background:
+  linear-gradient(180deg,#ffffffd9,#d9d4c9a8 48%,#ffffffb8),
+  repeating-linear-gradient(90deg,#fff9 0 2px,#b8aa9270 2px 3px,#fff8 3px 6px);
+ border-top:1px solid #fff;
+ border-bottom:1px solid #c5b99f88;
+}
+.pack:before{box-shadow:0 2px 5px #263b5914}
+.pack:after{box-shadow:0 -2px 5px #263b5914}
+.pack b{
+ color:#314b6b;
+ text-shadow:0 1px #fff,0 2px 5px #ffffffb8;
+}
+.pack small{
+ color:#74644c;
+ text-shadow:0 1px #fff;
+}
+button.main{
+ background:linear-gradient(115deg,#263f60 0%,#587895 35%,#9a8799 68%,#c99da3 100%);
+ border:1px solid #fff;
+ box-shadow:0 8px 18px #263b5930,inset 0 1px 0 #ffffffb8,inset 0 -1px 0 #263b5922;
+}
+button:not(.main){
+ border-color:#d7c7a6;
+ background:linear-gradient(145deg,#fffefa 0%,#f4eee5 55%,#e7eff0 100%);
+ box-shadow:0 3px 8px #263b5910,inset 0 1px 0 #fff;
+}
+button:hover:not(:disabled){
+ box-shadow:0 8px 18px #263b5920,inset 0 1px 0 #fff;
+}
+.vod-panel{
+ border:1px solid #d8c8a6;
+ background:linear-gradient(145deg,#fffefaed,#eef3f1ed 55%,#f5e8e6ed);
+ box-shadow:0 14px 30px #263b5918,inset 0 1px 0 #fff;
+}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none}
+}
+</style>
+
+
+<style id="kahana-rarity-reveal">
+/* 稀有度揭曉：依抽中最高稀有度改變卡包周圍的光色 */
+.pack{isolation:isolate;overflow:visible}
+.pack::marker{display:none}
+.pack::before{z-index:2;pointer-events:none}
+.pack::after{z-index:2;pointer-events:none}
+.pack.tear{animation:packTearPremium .24s ease-in-out 3}
+.pack.glow-n{box-shadow:0 0 0 1px #dbe3ed,0 0 18px #b9c7d866,0 0 38px #b9c7d844,inset 0 0 16px #fff}
+.pack.glow-r{box-shadow:0 0 0 1px #a8dce0,0 0 22px #8ccbd288,0 0 48px #8ccbd255,inset 0 0 18px #fff}
+.pack.glow-sr{box-shadow:0 0 0 1px #c4a9ec,0 0 25px #b69be8aa,0 0 58px #b69be866,inset 0 0 20px #fff}
+.pack.glow-ssr{box-shadow:0 0 0 1px #f1d28c,0 0 28px #e7bd69bb,0 0 66px #e7bd6977,inset 0 0 22px #fff}
+.pack.glow-ur{box-shadow:0 0 0 1px #f2a2b0,0 0 32px #e98a9ecc,0 0 76px #e98a9e88,inset 0 0 24px #fff}
+.pack.glow-lr{box-shadow:0 0 0 1px #fff0bd,0 0 34px #f3e6ad,0 0 84px #f3d98caa,inset 0 0 26px #fff}
+.pack.glow-xr{box-shadow:0 0 0 1px #dceeff,0 0 38px #d9f2ff,0 0 92px #b7d8ffbb,inset 0 0 30px #fff}
+.pack[class*="glow-"]{animation:packAuraPulse .9s ease-in-out}
+@keyframes packTearPremium{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-2deg)}75%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes packAuraPulse{
+  0%{filter:brightness(1);transform:scale(1)}
+  28%{filter:brightness(1.2) saturate(1.2);transform:scale(1.035)}
+  62%{filter:brightness(1.08);transform:scale(1.015)}
+  100%{filter:brightness(1);transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.pack[class*="glow-"]{animation:none}}
+</style>
+
 </body>
 </html>
