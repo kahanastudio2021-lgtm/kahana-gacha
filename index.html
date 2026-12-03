@@ -16,8 +16,11 @@
 /* 版面：手機單欄，頂列 + 底部分頁。配色取自菓花五色 */
 :root{--pink:#ffb6b9;--cream:#fae3d9;--mint:#bbded6;--sky:#8ac6d1;--navy:#355d92;--paper:#fffaf7;--ink:#26426a;--rose:#d9577a;color-scheme:light}
 *{box-sizing:border-box}
-body{background:linear-gradient(170deg,#fff3ef,var(--cream) 50%,#e3f1ee) fixed var(--cream);color:var(--ink);font-family:Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.6}
+body{background:linear-gradient(125deg,#fff7f4,#e8f2f2 28%,#f6e9ed 52%,#e8edf7 76%,#fff6eb) fixed;background-size:300% 300%;animation:ambientFlow 22s ease-in-out infinite;color:var(--ink);font-family:Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.6}
 .wrap{max-width:640px;margin:auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@keyframes ambientFlow{0%,100%{background-position:0% 45%}50%{background-position:100% 55%}}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 20%,#ffffffa8,transparent 38%),radial-gradient(ellipse at 82% 28%,#c5dfe977,transparent 36%),radial-gradient(ellipse at 58% 82%,#f6cbd477,transparent 42%);filter:blur(24px);animation:mistFlow 28s ease-in-out infinite alternate}
+@keyframes mistFlow{to{transform:translate3d(4%,-3%,0) scale(1.06)}}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:9px;padding-block:10px;background:linear-gradient(100deg,#fff3eff5,#f8efeff5 55%,#eef5f2f5);backdrop-filter:blur(12px)}
 .header-logo{width:38px;height:38px;flex:0 0 38px;object-fit:contain;border-radius:10px;display:none}
 h1{margin:0 auto 0 0;font-size:clamp(15px,4.2vw,20px);color:var(--navy);line-height:1.2;letter-spacing:.035em;text-shadow:0 1px 0 #fff;white-space:nowrap}h2{font-size:22px;color:var(--navy);margin:14px 0 8px;text-wrap:balance}
@@ -34,7 +37,7 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .center{text-align:center}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two button{border-radius:14px;line-height:1.35}
 .big{width:100%;margin-top:12px;padding:13px;font-size:18px}
-.pack{width:200px;height:290px;margin:14px auto 0;border:1px solid #ffffffdd;border-radius:14px;padding:0;position:relative;overflow:hidden;background:linear-gradient(118deg,#d9e6e2 0%,#f8e3df 22%,#f7eee0 42%,#d7e9e5 65%,#d8d5e9 84%,#f5dfe2 100%);background-size:260% 100%;box-shadow:inset 0 1px 4px #ffffffcc,0 12px 22px #355d9214,0 3px 8px #8c6c8010;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(0);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;animation:float 4.8s ease-in-out infinite,holo 6s linear infinite}
+.pack{width:200px;height:290px;margin:14px auto 0;border:1px solid #fff;border-radius:12px;padding:0;position:relative;overflow:hidden;background:linear-gradient(110deg,#dce9e5 0%,#fff9ef 16%,#d8e5ed 34%,#f6e0e3 53%,#fdf8ed 72%,#cbdedb 100%);background-size:260% 100%;box-shadow:inset 0 1px 5px #ffffffdd,inset 0 0 0 4px #ffffff55,0 18px 30px #294b7926,0 5px 12px #8c6c8018;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(0);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;animation:float 4.8s ease-in-out infinite,holo 6s linear infinite}
 .pack:before,.pack:after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#fff9 0 4px,#fff2 4px 8px)}.pack:before{top:0}.pack:after{bottom:0}
 .pack:hover,.pack:focus-visible{animation-play-state:paused;transform:translateY(-3px);box-shadow:inset 0 1px 4px #ffffffdd,0 14px 25px #355d921c,0 4px 9px #8c6c8014}.pack:active{transform:translateY(1px);box-shadow:inset 0 1px 5px #355d9218,0 5px 12px #355d9218}.pack svg,.pack img{width:130px;height:130px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 4px #355d9233)}.pack b,.pack small{position:relative;z-index:1;text-shadow:0 1px 0 #fff9}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
 .pack:after{box-shadow:0 -1px 0 #ffffffaa}.pack:focus-visible{outline:3px solid #d99bb0;outline-offset:4px}.pack.tear{animation:shake .25s 3}
@@ -45,7 +48,7 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .UR{--c:linear-gradient(135deg,#a63f63 0%,#f7b2c4 24%,#fff0e8 42%,#d9577a 65%,#f4c4d0 82%,#a63f63 100%)}
 .LR,.XR{--c:linear-gradient(118deg,#c58c9b 0%,#fff0d8 16%,#e7c5d7 30%,#d7ece8 46%,#b8d6e8 61%,#e7d8f3 77%,#fff0d8 90%,#c58c9b 100%)}
 .LR,.XR{background-size:260% 100%!important}.card.LR,.card.XR{animation:holo 4s linear infinite}.XR.card{box-shadow:0 0 0 2px #fff4,0 0 0 4px #9c789f,0 0 20px #ff8fb080, inset 0 0 0 1px #fff}
-.card{position:relative;display:block;width:100%;min-width:0;border:1px solid #ffffffd9;border-radius:12px;padding:6px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4;transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-style:preserve-3d;transition:transform .18s ease,filter .18s ease;isolation:isolate;overflow:visible}
+.card{position:relative;display:block;width:100%;min-width:0;border:2px solid #fff;border-radius:13px;padding:7px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4;transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-style:preserve-3d;transition:transform .18s ease,filter .18s ease;isolation:isolate;overflow:visible;box-shadow:0 7px 14px #253b5a24,inset 0 0 0 1px #ffffffb8,inset 0 0 0 3px #d6c5a755}
 /* 全息亮膜：彩色折射、白色高光；滑鼠與觸控時依指標位置移動 */
 .card{touch-action:pan-y;will-change:transform}
 .card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:.2;background:linear-gradient(112deg,transparent 12%,#fff8 27%,#ff9fc955 36%,#fff4 43%,#8ac6d177 51%,#d9b9ff66 59%,transparent 73%);background-size:220% 100%;mix-blend-mode:screen}
@@ -56,7 +59,12 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .card.XR::before,.card.LR::before{opacity:.42}
 .card.XR::after,.card.LR::after{opacity:.58}
 .card.XR.is-tilting::before,.card.LR.is-tilting::before,.card.XR.is-tilting::after,.card.LR.is-tilting::after{opacity:1}
-.card .in{position:relative;z-index:1;display:flex;flex-direction:column;background:linear-gradient(150deg,#fffefa 0%,#fff9f5 58%,#edf5f2 100%);border:1px solid #ffffffd9;border-radius:8px;padding:5px;gap:4px;box-shadow:inset 0 1px 0 #fff}
+.card .in{position:relative;z-index:1;display:flex;flex-direction:column;background:linear-gradient(150deg,#fffefa 0%,#fff9f5 58%,#edf5f2 100%);border:1px solid #ffffffd9;border-radius:8px;padding:5px 5px 22px;gap:4px;box-shadow:inset 0 1px 0 #fff}
+.card .brand-mark{position:absolute;left:9px;bottom:7px;z-index:4;display:flex;align-items:center;gap:4px;font-size:8px;font-weight:bold;letter-spacing:.08em;color:#355d92;text-shadow:0 1px #fff}
+.card .brand-mark img{width:15px;height:15px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 1px 2px #355d9244)}
+.card .brand-mark .brand-fallback{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#355d92,#d99bb0);color:white;font-size:8px}
+.card.full .brand-mark{left:14px;bottom:11px;font-size:10px}
+.card.full .brand-mark img,.card.full .brand-mark .brand-fallback{width:20px;height:20px}
 .card .top{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}
 .card .top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tag{display:inline-block;background:var(--c);border-radius:5px;padding:0 5px;font-size:11px;font-weight:bold}
@@ -94,6 +102,11 @@ textarea{width:100%;height:80px;font:12px monospace;border:2px solid var(--sky);
 dialog{border:0;border-radius:18px;background:var(--cream);color:var(--ink);width:min(360px,94vw);max-height:90vh;padding:16px}
 dialog::backdrop{background:#1b2c4bcc}dialog img.out{display:block;margin:8px auto;max-width:100%}
 a{color:var(--navy)}a.btn{display:inline-block;text-decoration:none;background:var(--paper);border:2px solid #355d9233;border-radius:99px;padding:7px 14px}
+.vod-panel{margin:24px 0 10px;padding:14px;border:1px solid #ffffffd9;border-radius:18px;background:linear-gradient(145deg,#ffffffd9,#edf3f3dd 55%,#f8e8e8dd);box-shadow:0 12px 28px #355d9218,inset 0 1px 0 #fff}
+.vod-panel h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+.vod-frame{position:relative;overflow:hidden;border-radius:12px;aspect-ratio:16/9;background:#1b2c4b;box-shadow:0 7px 16px #1b2c4b26}
+.vod-frame iframe{width:100%;height:100%;border:0}
+.vod-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px;font-size:13px}
 footer{margin-top:28px;text-align:center;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -185,8 +198,9 @@ let ac;function beep(rank){if(!S.sound)return;try{ac=ac||new AudioContext();[523
 
 const frame=c=>LADDER[LADDER.indexOf(c.r)+(S.lb[c.id]||0)];
 const art=c=>`<span class="art" style="--bg:${BG[c.r]}">${c.img?`<img src="${c.img}" alt="">`:svg(c.icon)}</span>`;
-const mini=(c,badge='',f=frame(c),i=0)=>`<button class="card ${f}" data-id="${c.id}" aria-label="${c.name} ${f}" style="animation-delay:${i*60}ms">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<span class="in"><span class="top"><span>${c.name}</span><span class="tag">${f}</span></span>${art(c)}<span class="no">No.${c.no}</span></span></button>`;
-const full=(c,badge='',f=frame(c))=>`<div class="card full ${f}">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<div class="in"><div class="top"><span>${c.name}</span><span class="tag">${f}</span></div>${art(c)}<div class="meta"><span>${c.kind}</span><span>@kahana_vt</span></div><p>${c.text}</p><div class="no">KAHANA ・ No.${c.no} / ${String(CARDS.length).padStart(3,'0')}</div></div></div>`;
+const brandMark=()=>`<span class="brand-mark"><img src="./logo.png" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><span class="brand-fallback">菓</span><span>KAHANA</span></span>`;
+const mini=(c,badge='',f=frame(c),i=0)=>`<button class="card ${f}" data-id="${c.id}" aria-label="${c.name} ${f}" style="animation-delay:${i*60}ms">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<span class="in"><span class="top"><span>${c.name}</span><span class="tag">${f}</span></span>${art(c)}<span class="no">No.${c.no}</span></span>${brandMark()}</button>`;
+const full=(c,badge='',f=frame(c))=>`<div class="card full ${f}">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<div class="in"><div class="top"><span>${c.name}</span><span class="tag">${f}</span></div>${art(c)}<div class="meta"><span>${c.kind}</span><span>@kahana_vt</span></div><p>${c.text}</p><div class="no">No.${c.no} / ${String(CARDS.length).padStart(3,'0')}</div></div>${brandMark()}</div>`;
 const share=c=>`<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`我在菓花卡包抽到【${frame(c)}】${c.name}！ #菓花卡包`)}">分享到 X</a>`;
 
 const pick=l=>l[Math.floor(Math.random()*l.length)];
@@ -214,7 +228,9 @@ const PAGES={
   <button class="main big" data-draw="${last}" ${can(last)?'':'disabled'}>再抽一次</button><button class="big" data-act="back">回卡包</button></div>`}
  return `<div class="center"><h2>撕開卡包，收集菓花</h2><button class="pack" data-draw="1" aria-label="撕開卡包">${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b><small>VOL.01 ・ ${CARDS.length} 種</small></button>
  <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
- <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}<div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
+ <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}
+ <section class="vod-panel"><h3>✦ 菓花的直播選播 ✦</h3><div class="vod-frame"><iframe id="randomVod" src="https://www.youtube-nocookie.com/embed/utS9n6McP_I?rel=0" title="菓花直播 VOD" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="vod-meta"><span>《捉刀》#1 捕快？</span><a href="https://www.youtube.com/watch?v=utS9n6McP_I" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a></div><small>精選菓花實況 VOD；目前先放入已查證的影片，之後可擴充隨機片單。</small></section>
+ <div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
  <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>`},
 '分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" value="0" data-batch-id="${c.id}"></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
