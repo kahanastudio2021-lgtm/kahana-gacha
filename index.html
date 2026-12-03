@@ -75,6 +75,14 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .tools{display:flex;gap:8px;margin-top:6px}.tools input{flex:1;min-width:0}
 progress{width:100%;height:9px;accent-color:var(--rose)}
 .panel{background:var(--paper);border-radius:14px;padding:12px 14px;margin-top:10px}
+.batch-list{display:grid;gap:10px;margin:12px 0}
+.batch-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border:1px solid #355d9222;border-radius:12px;background:#fff}
+.batch-card .card{max-width:92px}
+.batch-info{min-width:0;display:grid;gap:3px}
+.batch-info small{font-size:12px;opacity:.78}
+.batch-info label{display:flex;align-items:center;gap:8px;font-size:13px}
+.batch-qty{width:78px;padding:5px 8px;border-radius:9px}
+
 .ach{display:flex;justify-content:space-between;gap:10px}.ach>div{flex:1;min-width:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:4px;border-bottom:1px solid var(--cream)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.stats div{background:#355d9210;border-radius:10px;padding:5px;font-size:12px}.stats b{display:block;font-size:17px}
@@ -195,7 +203,7 @@ const PAGES={
  <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}<div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
  <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>`},
-'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>0);return `<h2>卡片分解</h2><div class="panel"><b>分解規則</b><p>每次分解 1 張，依稀有度獲得點數。最後 1 張不可分解；限界突破也會實際扣除 1 張持有卡。</p><p>目前點數：<b>${S.pts}</b></p></div>${owned.length?`<div class="grid">${owned.map(c=>`<div>${mini(c,`×${S.own[c.id]}`)}<div class="center"><small>分解 +${RARITY[c.r].pt} 點</small><br><button data-id="${c.id}">查看／分解</button></div></div>`).join('')}</div>`:'<p>目前還沒有持有的卡片。</p>'}`},
+'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" value="0" data-batch-id="${c.id}"></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
  <div class="tools"><select id="state" aria-label="狀態">${[['all','全部狀態'],['own','已收集'],['miss','未收集'],['dup','可突破'],['fav','我的收藏']].map(([k,n])=>`<option value="${k}" ${state===k?'selected':''}>${n}</option>`).join('')}</select><input id="q" placeholder="搜尋卡名或編號" aria-label="搜尋" value="${q.replace(/[&"<]/g,'')}"></div><div class="grid" id="grid">${list()}</div>`},
 '成就'(){const n=ACH.filter(a=>S.got[a[0]]).length;return `<h2>成就 ${n} / ${ACH.length}</h2>${bar(n,ACH.length)}${ACH.map(([name,d,v,m,p])=>{const done=S.got[name],ready=!done&&v()>=m;return `<div class="panel ach"><div><b>${done?'✓ ':''}${name}</b><br>${d}${done?'':`<br>${bar(Math.min(v(),m),m)}<small>${Math.min(v(),m)} / ${m}</small>`}</div><div class="center">+${p} 點<br>${ready?`<button class="main" data-claim="${name}">領取</button>`:done?'<small>已領取</small>':''}</div></div>`}).join('')}`},
@@ -241,6 +249,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.dismantle){const c=CARDS.find(c=>c.id===d.dismantle);if(c&&(S.own[c.id]||0)>1&&confirm(`確定分解「${c.name}」1 張？將獲得 ${RARITY[c.r].pt} 點。`)){S.own[c.id]--;S.pts+=RARITY[c.r].pt;save();render();detail(c.id)}}
  else if(d.fav){S.fav[d.fav]?delete S.fav[d.fav]:S.fav[d.fav]=1;render();detail(d.fav)}
  else if(d.img)cardImage(d.img)
+ else if(d.act==='batch-dismantle'){const fields=[...document.querySelectorAll('.batch-qty')];let chosen=[],points=0,total=0;for(const input of fields){const id=input.dataset.batchId,c=CARDS.find(x=>x.id===id),max=Math.max(0,(S.own[id]||0)-1),qty=Math.floor(Number(input.value)||0);if(!c||qty<0||qty>max){alert('分解數量超出可分解範圍，請重新確認。');return}if(qty){chosen.push({c,qty});points+=qty*RARITY[c.r].pt;total+=qty}}if(!total){alert('請先輸入要分解的數量。');return}const summary=chosen.map(x=>`${x.c.name} ×${x.qty}`).join('、');if(confirm(`確定批次分解 ${total} 張卡片？\n${summary}\n將獲得 ${points} 點。\n每種卡片至少保留 1 張。`)){for(const x of chosen)S.own[x.c.id]-=x.qty;S.pts+=points;save();render()}}
  else if(d.act==='close')dlg.close();
  else if(d.act==='back'){result=null;render()}
  else if(d.act==='sound'){S.sound=!S.sound;save()}
