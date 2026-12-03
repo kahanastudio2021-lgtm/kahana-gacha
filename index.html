@@ -52,7 +52,7 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .card.XR::before,.card.LR::before{opacity:.42}
 .card.XR::after,.card.LR::after{opacity:.58}
 .card.XR.is-tilting::before,.card.LR.is-tilting::before,.card.XR.is-tilting::after,.card.LR.is-tilting::after{opacity:1}
-.card .in{display:flex;flex-direction:column;background:var(--paper);border-radius:8px;padding:5px;gap:4px}
+.card .in{position:relative;z-index:1;display:flex;flex-direction:column;background:var(--paper);border-radius:8px;padding:5px;gap:4px}
 .card .top{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}
 .card .top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tag{display:inline-block;background:var(--c);border-radius:5px;padding:0 5px;font-size:11px;font-weight:bold}
@@ -61,8 +61,8 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .card .no{font-size:10px;text-align:right;opacity:.7;font-variant-numeric:tabular-nums}
 .card.full{padding:10px;max-width:300px;margin:auto;animation:pop .4s}.card.full.LR,.card.full.XR{animation:pop .4s,holo 4s linear infinite}
 .full .top{font-size:17px}.full p{margin:0;font-size:13px}.full .meta{display:flex;justify-content:space-between;font-size:12px;background:#355d9212;border-radius:5px;padding:2px 7px}
-.badge{position:absolute;top:-6px;right:-5px;z-index:1;background:var(--rose);color:#fff;border-radius:99px;padding:0 7px;font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:12px}
+.badge{position:absolute;top:-9px;right:-9px;z-index:8;background:var(--rose);color:#fff;border:2px solid var(--paper);box-shadow:0 2px 5px #355d9230;border-radius:99px;padding:0 7px;font-size:11px;white-space:nowrap}
+.rules{margin:8px 0 0;padding-left:20px}.rules li{margin:4px 0}.card::before,.card::after{overflow:hidden}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:12px}
 .ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}.ten .card{padding:3px;animation:pop .35s backwards}.ten .in{padding:3px}.ten .top span:first-child,.ten .no{display:none}.ten .top{justify-content:center}
 @media(max-width:360px){.ten{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .miss{aspect-ratio:3/4;border-radius:12px;background:#355d9214;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;color:#355d9288}
@@ -119,7 +119,7 @@ async function loadCardImages(){
   }));
   PACK_IMG=await findCardImage('pack');
 }
-const SPECIAL=[['new','新卡確定',60],['sr','SR 以上確定',150],['ssr','SSR 以上確定',500]];
+const SPECIAL=[['new','新卡確定',500],['sr','SR 以上確定',200],['ssr','SSR 以上確定',300]];
 // ===================================
 const order=Object.keys(RARITY),LADDER=[...order,'XR'];
 const petals=(f)=>[0,72,144,216,288].map(a=>`<ellipse cx="50" cy="27" rx="15" ry="22" fill="${f}" transform="rotate(${a} 50 50)"/>`).join('')+'<circle cx="50" cy="50" r="10" fill="#ffe9a8"/>';
@@ -189,7 +189,7 @@ const PAGES={
  return `<div class="center"><h2>撕開卡包，收集菓花</h2><button class="pack" data-draw="1" aria-label="撕開卡包">${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b><small>VOL.01 ・ ${CARDS.length} 種</small></button>
  <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}<div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
- <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small></div>`},
+ <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>`},
 '分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>0);return `<h2>卡片分解</h2><div class="panel"><b>分解規則</b><p>每次分解 1 張，依稀有度獲得點數。最後 1 張不可分解；限界突破也會實際扣除 1 張持有卡。</p><p>目前點數：<b>${S.pts}</b></p></div>${owned.length?`<div class="grid">${owned.map(c=>`<div>${mini(c,`×${S.own[c.id]}`)}<div class="center"><small>分解 +${RARITY[c.r].pt} 點</small><br><button data-id="${c.id}">查看／分解</button></div></div>`).join('')}</div>`:'<p>目前還沒有持有的卡片。</p>'}`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
  <div class="tools"><select id="state" aria-label="狀態">${[['all','全部狀態'],['own','已收集'],['miss','未收集'],['dup','可突破'],['fav','我的收藏']].map(([k,n])=>`<option value="${k}" ${state===k?'selected':''}>${n}</option>`).join('')}</select><input id="q" placeholder="搜尋卡名或編號" aria-label="搜尋" value="${q.replace(/[&"<]/g,'')}"></div><div class="grid" id="grid">${list()}</div>`},
