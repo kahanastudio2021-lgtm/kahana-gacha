@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>菓花卡包</title>
-<link rel="icon" type="image/png" href="./favicon.png?v=20261203">
-<link rel="shortcut icon" type="image/png" href="./favicon.png?v=20261203">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>body{margin:0}</style>
 </head>
 <body>
+<title>菓花卡包</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 /* 版面：手機單欄，頂列 + 底部分頁。配色取自菓花五色 */
 :root{--pink:#ffb6b9;--cream:#fae3d9;--mint:#bbded6;--sky:#8ac6d1;--navy:#355d92;--paper:#fffaf7;--ink:#26426a;--rose:#d9577a;color-scheme:light}
@@ -29,9 +27,9 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .center{text-align:center}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two button{border-radius:14px;line-height:1.35}
 .big{width:100%;margin-top:12px;padding:13px;font-size:18px}
-.pack{width:200px;height:290px;margin:14px auto 0;border:1px solid #ffffffc9;border-radius:12px;padding:0;position:relative;overflow:hidden;background:linear-gradient(105deg,#7894b8 0%,#d8aeb6 3%,var(--pink) 9%,#fff4df 28%,var(--mint) 48%,var(--sky) 68%,#d9c6ee 88%,#8ba4c5 100%);background-size:260% 100%;box-shadow:inset 5px 0 8px #ffffffa8,inset -5px 0 9px #355d9255,inset 0 2px 3px #fff,0 5px 0 #7891b5,0 9px 0 #526f99,0 19px 30px #355d9255,0 28px 38px #355d9226;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:perspective(850px) rotateY(-9deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;animation:float 3.2s ease-in-out infinite,holo 6s linear infinite}
+.pack{width:200px;height:290px;margin:14px auto 0;border:0;border-radius:12px;padding:0;position:relative;overflow:hidden;background:linear-gradient(125deg,var(--pink),#fff0d8 28%,var(--mint) 48%,var(--sky) 66%,#d9c6ee 82%,var(--pink));background-size:260% 100%;box-shadow:0 16px 32px #355d9245;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:float 3.2s ease-in-out infinite,holo 6s linear infinite}
 .pack:before,.pack:after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#fff9 0 4px,#fff2 4px 8px)}.pack:before{top:0}.pack:after{bottom:0}
-.pack:hover,.pack:focus-visible{animation-play-state:paused;transform:perspective(850px) rotateY(-3deg) rotateX(1deg) translateY(-5px);box-shadow:inset 5px 0 8px #ffffffb8,inset -5px 0 9px #355d9255,0 7px 0 #7891b5,0 12px 0 #526f99,0 25px 38px #355d9266}.pack:active{transform:perspective(850px) rotateY(0) rotateX(0) translateY(3px);box-shadow:inset 0 3px 10px #355d9233,0 2px 0 #7891b5,0 7px 14px #355d9244}.pack svg,.pack img{width:130px;height:130px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 4px #355d9233)}.pack b,.pack small{position:relative;z-index:1;text-shadow:0 1px 0 #fff9}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
+.pack svg,.pack img{width:130px;height:130px;object-fit:contain}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
 .pack.tear{animation:shake .25s 3}
 @keyframes float{50%{transform:translateY(-8px)}}@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes holo{to{background-position:260% 0}}@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
@@ -40,15 +38,7 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .UR{--c:repeating-linear-gradient(115deg,#d9577a 0 10px,#f08aa4 10px 14px)}
 .LR,.XR{--c:linear-gradient(120deg,#ffb6b9,#ffe9a8,#bbded6,#8ac6d1,#d6bdf0,#ffb6b9)}
 .LR,.XR{background-size:260% 100%!important}.card.LR,.card.XR{animation:holo 4s linear infinite}.XR.card{box-shadow:0 0 0 3px var(--navy),0 0 18px #ff8fb0}
-.card{position:relative;display:block;width:100%;min-width:0;border:0;border-radius:12px;padding:6px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4;transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-style:preserve-3d;transition:transform .18s ease,filter .18s ease;isolation:isolate;overflow:hidden}
-/* 轉動卡片時出現的全息亮膜 */
-.card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%),#ffffffb8 0%,#ffffff55 13%,#8ac6d155 28%,#d6bdf055 42%,transparent 68%),linear-gradient(115deg,transparent 25%,#ffffff66 42%,#ffffff08 52%,transparent 68%);mix-blend-mode:screen;transition:opacity .2s ease}
-.card.is-tilting{filter:brightness(1.08) saturate(1.16);transition:transform .06s linear,filter .12s ease}
-.card.is-tilting::after{opacity:1}
-.card:hover::after,.card:focus-visible::after{opacity:.55}
-.card:active::after{opacity:1}
-.card.XR::after,.card.LR::after{opacity:.32}
-.card.XR.is-tilting::after,.card.LR.is-tilting::after{opacity:1}
+.card{position:relative;display:block;width:100%;min-width:0;border:0;border-radius:12px;padding:6px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4}
 .card .in{display:flex;flex-direction:column;background:var(--paper);border-radius:8px;padding:5px;gap:4px}
 .card .top{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}
 .card .top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -101,11 +91,11 @@ const CARDS=[
 ].map(([id,name,r,icon,kind,text,img],i)=>({id,name,r,icon,kind,text,img,no:String(i+1).padStart(3,'0')}));
 
 // 自動依卡號尋找圖片；支援 PNG、JPG、JPEG、WEBP、GIF
-const IMAGE_EXTENSIONS=['gif','png','jpg','jpeg','webp'];
+const IMAGE_EXTENSIONS=['png','jpg','jpeg','webp','gif'];
 function imageExists(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=src;});}
 async function findCardImage(name){
   for(const ext of IMAGE_EXTENSIONS){
-    const src=`./cards/${name}.${ext}?v=20261203`;
+    const src=`./cards/${name}.${ext}`;
     if(await imageExists(src)) return src;
   }
   return '';
@@ -207,15 +197,6 @@ async function cardImage(id){const c=CARDS.find(c=>c.id===id),box=$('#shot');try
  if(c.img){const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,40,110,520,520)}else x.drawImage(im,100,170,400,400);
  x.fillStyle='#26426a';x.font='bold 40px Huninn,sans-serif';x.fillText(c.name,40,80);x.textAlign='right';x.fillText(original?c.r:frame(c),560,80);x.textAlign='left';x.font='28px Huninn,sans-serif';x.fillText(c.text,40,690);x.font='22px Huninn,sans-serif';x.fillText('KAHANA ・ No.'+c.no+' ・ @kahana_vt',40,790);
  box.innerHTML=`<img class="out" alt="${c.name} 卡圖" src="${cv.toDataURL()}">長按圖片（電腦按右鍵）即可儲存`}catch(e){box.textContent='卡圖產生失敗，請改用手機截圖'}}
-
-// 卡片傾斜時的亮面反光（滑鼠、觸控板與支援 Pointer Events 的觸控螢幕）
-function tiltCard(e){const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();if(!r.width||!r.height)return;const px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));c.style.setProperty('--tilt-x',`${(px-.5)*12}deg`);c.style.setProperty('--tilt-y',`${(.5-py)*12}deg`);c.style.setProperty('--shine-x',`${px*100}%`);c.style.setProperty('--shine-y',`${py*100}%`);c.classList.add('is-tilting')}
-function resetTilt(e){const c=e.target.closest('.card');if(!c)return;c.style.setProperty('--tilt-x','0deg');c.style.setProperty('--tilt-y','0deg');c.classList.remove('is-tilting')}
-document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.buttons)return;tiltCard(e)});
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tiltCard(e)});
-document.addEventListener('pointerleave',resetTilt,true);
-document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')resetTilt(e)});
-document.addEventListener('pointercancel',resetTilt);
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;result=null;render();scrollTo(0,0)}
