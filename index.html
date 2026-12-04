@@ -12,13 +12,13 @@
 <meta property="og:title" content="菓花Kahana線上免費卡包">
 <meta property="og:description" content="撕開卡包，收集菓花。免費遊玩，不需登入。">
 <meta property="og:url" content="https://kahanastudio2021-lgtm.github.io/kahana-gacha/">
-<meta property="og:image" content="https://kahanastudio2021-lgtm.github.io/kahana-gacha/og.jpg">
+<meta property="og:image" content="https://kahanastudio2021-lgtm.github.io/kahana-gacha/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="菓花Kahana線上免費卡包">
 <meta name="twitter:description" content="撕開卡包，收集菓花。免費遊玩，不需登入。">
-<meta name="twitter:image" content="https://kahanastudio2021-lgtm.github.io/kahana-gacha/og.jpg">
+<meta name="twitter:image" content="https://kahanastudio2021-lgtm.github.io/kahana-gacha/og.jpg?v=2">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="shortcut icon" type="image/png" href="./favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
@@ -175,7 +175,7 @@ header .pill{flex:none;white-space:nowrap}
 nav{padding-left:8px;padding-right:8px;gap:4px}nav button{min-width:0;padding:9px 0;white-space:nowrap;font-size:14px}
 
 /* ===== XR 全卡面金框 ===== */
-.card.XR,.card.full.XR{--c:linear-gradient(135deg,#7a5514 0%,#f6dc8a 14%,#fffbe6 24%,#c99a35 38%,#8a6118 50%,#f3d27a 64%,#fffdf0 74%,#b9892a 88%,#6f4c10 100%);aspect-ratio:5/7;padding:6px;display:block}
+.card.XR,.card.full.XR{--c:linear-gradient(135deg,#b8860b 0%,#ffe9a0 10%,#ff9ecb 22%,#c7a4ff 34%,#7fd8ff 46%,#9ff0c8 56%,#ffe27a 68%,#ffab8f 80%,#e58be0 90%,#b8860b 100%);aspect-ratio:5/7;padding:6px;display:block}
 .card.full.XR{width:100%;padding:10px}
 .card.XR .in{position:relative;display:block;width:100%;height:100%;padding:0;overflow:hidden;background:#2b2138;border:1px solid #fff3c4;outline:1px solid #6f4c10;box-shadow:none}
 .card.XR .art{position:absolute;inset:0;aspect-ratio:auto;border-radius:inherit;box-shadow:none;background:radial-gradient(circle at 50% 40%,#fff6d8,#d9b866 45%,#4a3320)}
@@ -294,6 +294,24 @@ dialog img.out{-webkit-touch-callout:default;-webkit-user-select:auto;user-selec
 .card.LR::after{opacity:.35}.card.LR.is-tilting::after{opacity:.8}
 /* 滿版卡包簽名縮小，避免擋到中間圖案 */
 .coversign{right:14px;bottom:12.5%;width:38%}
+
+/* ===== 反光調淡（全部卡框） ===== */
+.card::before,.card.LR::before,.card.XR::before,.card.full.XR::before{opacity:.08}
+.card::after,.card.LR::after,.card.XR::after,.card.full.XR::after{opacity:0}
+.card.is-tilting,.card.XR.is-tilting{filter:none}
+.card.is-tilting::before,.card.LR.is-tilting::before,.card.XR.is-tilting::before{opacity:.22}
+.card.is-tilting::after,.card.LR.is-tilting::after,.card.XR.is-tilting::after{opacity:.18}
+/* ===== XR 彩虹膜（疊色，不會洗白） ===== */
+.card.XR .xrf:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.24;background:linear-gradient(125deg,#ff9ecb,#ffe27a,#9ff0c8,#7fd8ff,#c7a4ff,#ff9ecb) 0 0/220% 220%;animation:xrhue 6s ease-in-out infinite alternate}
+@keyframes xrhue{to{background-position:100% 100%}}
+.card.full.XR{box-shadow:0 0 0 1px #fff6c8,0 0 0 3px #e7a8e0,0 0 14px #7fd8ffaa,0 0 26px #ff9ecb88}
+/* ===== 手機字體放大時不跑版 ===== */
+.foot .no{flex:1 1 0;min-width:0;overflow:hidden;text-align:right}.full .foot .clogo{max-width:34%}.full .foot .no{font-size:10px}
+.miss{aspect-ratio:5/7;min-width:0;overflow:hidden;text-align:center;font-size:22px;line-height:1.3}
+.miss small{display:block;max-width:100%;font-size:11px;line-height:1.5;white-space:nowrap}
+.grid .card .top{font-size:11px;gap:2px}.grid .card .top .tag{flex:none;font-size:9px;padding:0 3px}.grid .card .top span:first-child{flex:1;min-width:0}
+.card .meta{gap:4px}.card .meta span{white-space:nowrap}
+.linebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;font-size:12px;line-height:1.5}.linebar span{flex:1 1 180px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 <div class="wrap">
@@ -413,8 +431,8 @@ const mini=(c,badge='',f=shown(c),i=0)=>`<button class="card ${f} g-${f}" data-i
 const full=(c,badge='',f=shown(c))=>`<div class="card full ${f}">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}${f==='XR'?xrFace(c):`<div class="in"><div class="top"><span>${c.name}</span><span class="tag">${f}</span></div>${art(c)}<div class="meta"><span>${c.kind}</span><span>@kahana_vt</span></div><p>${c.text}</p><div class="foot">${LOGO}<span class="no">KAHANA ・ No.${c.no} / ${String(CARDS.length).padStart(3,'0')}</span></div></div>`}</div>`;
 const shareText=c=>`我在菓花卡包抽到【${shown(c)}】${c.name}！ #菓花卡包`;
 const siteUrl=()=>/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
-const share=c=>`<a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(shareText(c))}${siteUrl()?'&url='+encodeURIComponent(siteUrl()):''}">分享到 X</a><button data-copy="${c.id}">複製貼文</button>`;
-function copyShare(b){const c=CARDS.find(c=>c.id===b.dataset.copy),t=shareText(c)+(siteUrl()?'\n'+siteUrl():'');
+const share=c=>`<a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(shareText(c))}${siteUrl()?'&url='+encodeURIComponent(siteUrl()):''}">分享到 X</a>${navigator.share?`<button data-share="${c.id}">手機分享</button>`:''}<button data-copy="${c.id}">複製貼文</button>`;
+function copyShare(b){const c=CARDS.find(c=>c.id===b.dataset.copy),t=shareText(c)+(siteUrl()?'\n'+siteUrl()+'?openExternalBrowser=1':'');
  const manual=()=>{const a=document.createElement('textarea');a.value=t;a.readOnly=true;b.parentNode.after(a);a.select()};
  try{navigator.clipboard.writeText(t).then(()=>b.textContent='已複製 ✓',manual)}catch(e){manual()}}
 
@@ -456,7 +474,7 @@ const packInner=()=>`<span class="layer body">${COVER?pimg(COVER,'cover'):''}</s
 const folds={};
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.fold;if(k)folds[k]=e.target.open},true);
 function list(){const l=CARDS.filter(c=>(filter==='全部'||c.r===filter)&&(!q||c.name.includes(q)||c.no.includes(q))&&(state==='all'||(state==='own'&&S.own[c.id])||(state==='miss'&&!S.own[c.id])||(state==='dup'&&S.own[c.id]>1&&(S.lb[c.id]||0)<maxLB(c))||(state==='fav'&&S.fav[c.id])));
- return l.length?l.map(c=>S.own[c.id]?mini(c,S.own[c.id]>1?'×'+S.own[c.id]:''):`<div class="miss">？<small>${c.r} No.${c.no}</small></div>`).join(''):'<p>這個條件下沒有卡片。</p>'}
+ return l.length?l.map(c=>S.own[c.id]?mini(c,S.own[c.id]>1?'×'+S.own[c.id]:''):`<div class="miss">？<small>${c.r}</small><small>No.${c.no}</small></div>`).join(''):'<p>這個條件下沒有卡片。</p>'}
 const bar=(v,m)=>`<progress value="${v}" max="${m}"></progress>`;
 const PAGES={
 '抽卡'(){if(result){const one=result.length===1,h=result[0];
@@ -507,7 +525,7 @@ const FRAME={N:['#c9d3df'],R:['#8ac6d1'],SR:['#b99be0'],
 SSR:[135,'#b88a35 0','#fff0b8 22','#e3bd67 48','#fff8dc 70','#b88a35 100'],
 UR:[135,'#a63f63 0','#f7b2c4 24','#fff0e8 42','#d9577a 65','#f4c4d0 82','#a63f63 100'],
 LR:[118,'#c58c9b 0','#fff0d8 16','#e7c5d7 30','#d7ece8 46','#b8d6e8 61','#e7d8f3 77','#fff0d8 90','#c58c9b 100'],
-XR:[135,'#7a5514 0','#f6dc8a 14','#fffbe6 24','#c99a35 38','#8a6118 50','#f3d27a 64','#fffdf0 74','#b9892a 88','#6f4c10 100']};
+XR:[135,'#b8860b 0','#ffe9a0 10','#ff9ecb 22','#c7a4ff 34','#7fd8ff 46','#9ff0c8 56','#ffe27a 68','#ffab8f 80','#e58be0 90','#b8860b 100']};
 // CSS 角度漸層 → canvas
 function grad(x,[a,...stops],X,Y,w,h){if(!stops.length)return a;const r=a*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),L=(Math.abs(w*dx)+Math.abs(h*dy))/2,cx=X+w/2,cy=Y+h/2,g=x.createLinearGradient(cx-dx*L,cy-dy*L,cx+dx*L,cy+dy*L);for(const s of stops){const [c,p]=s.split(' ');g.addColorStop(p/100,c)}return g}
 function box(x,X,Y,w,h,r,fill,stroke,lw=1){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
@@ -553,8 +571,9 @@ async function cardImage(id){const c=CARDS.find(c=>c.id===id),out=$('#shot');try
   x.fillStyle='#26426a';font(13);wrap(x,c.text,iw).slice(0,2).forEach((t,i)=>x.fillText(t,ix,y+i*17));
   const fy=Y+h-47;drawLogo(ix,fy,100,28);font(10);x.fillStyle='#26426ab3';x.textAlign='right';x.fillText(no,ix+iw,fy+14);x.textAlign='center';font(8);x.fillText(RIGHTS,W/2,Y+h-10);x.textAlign='left';
  }
+ if(xr){x.globalCompositeOperation='multiply';x.globalAlpha=.24;x.fillStyle=grad(x,[125,'#ff9ecb 0','#ffe27a 22','#9ff0c8 42','#7fd8ff 60','#c7a4ff 80','#ff9ecb 100'],0,0,W,H);x.fillRect(10,10,W-20,H-20);x.globalCompositeOperation='source-over';x.globalAlpha=1}
  // 表面反光
- x.globalCompositeOperation='screen';x.globalAlpha=xr?.1:f==='LR'?.35:.25;x.fillStyle=grad(x,[112,'#ffffff00 12','#ffffff88 27','#ff9fc955 36','#ffffff44 43','#8ac6d177 51','#d9b9ff66 59','#ffffff00 73'],0,0,W,H);x.fillRect(0,0,W,H);x.restore();
+ x.globalCompositeOperation='screen';x.globalAlpha=.08;x.fillStyle=grad(x,[112,'#ffffff00 12','#ffffff88 27','#ff9fc955 36','#ffffff44 43','#8ac6d177 51','#d9b9ff66 59','#ffffff00 73'],0,0,W,H);x.fillRect(0,0,W,H);x.restore();
  const blob=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(),'image/png')),name=`kahana-${c.no}-${f}.png`;
  if(shot.url)URL.revokeObjectURL(shot.url);shot={url:URL.createObjectURL(blob),file:new File([blob],name,{type:'image/png'})};
  const canShare=!!navigator.canShare?.({files:[shot.file]}),inApp=/Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
@@ -597,6 +616,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.act==='unlock10'){if(!S.ten&&S.pts>=100){S.pts-=100;S.ten=true;beep(3);render()}}
  else if(d.act==='rand')randomVideo(b.parentNode);
  else if(d.copy)copyShare(b);
+ else if(d.share){const c=CARDS.find(c=>c.id===d.share);navigator.share({text:shareText(c),...(siteUrl()?{url:siteUrl()}:{})}).catch(()=>{})}
  else if(d.act==='save-share'){navigator.share({files:[shot.file]}).catch(e=>{if(e.name!=='AbortError')b.textContent='無法分享，請改按下載圖片檔'})}
  else if(d.act==='close')dlg.close();
  else if(d.act==='back'){result=null;render()}
@@ -608,6 +628,16 @@ render();
 loadPackArt().then(loadCardImages).then(()=>{if(busy||dlg.open)return;if(tab==='圖鑑')render();else if(tab==='抽卡'&&!result){const w=$('.wall');if(w)w.outerHTML=wall()}});
 loadVideos();
 loadCardVideos();
+
+// 手機把系統字體調大時，自動縮小放不下的文字
+const FIT='.foot .no,.banner h1 b,.banner h1 small,.grid .card .top span:first-child,.miss small,.xrf>.x-text,.card .meta';
+function fit(){for(const el of document.querySelectorAll(FIT)){el.style.fontSize='';if(!el.clientWidth)continue;let s=parseFloat(getComputedStyle(el).fontSize);const over=()=>el.matches('.xrf>.x-text')?el.offsetWidth>el.parentNode.clientWidth*.6:el.scrollWidth>el.clientWidth+1;for(let i=0;i<16&&s>6&&over();i++){s*=.93;el.style.fontSize=s+'px'}}}
+let fitting=0;const queueFit=()=>{if(!fitting)fitting=requestAnimationFrame(()=>{fitting=0;fit()})};
+new MutationObserver(queueFit).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',queueFit);document.fonts?.ready.then(queueFit);queueFit();
+
+// LINE 內建瀏覽器：沒有 X 登入狀態、也常擋下載
+if(/\bLine\//i.test(navigator.userAgent)&&siteUrl()){const bar=document.createElement('div');bar.className='panel linebar';bar.innerHTML=`<span>目前是 LINE 內建瀏覽器，分享到 X、下載卡圖可能失敗。紀錄不會自動搬過去，請先到「存檔」複製。</span><a class="btn" href="${siteUrl()}?openExternalBrowser=1">用瀏覽器開啟</a>`;view.before(bar)}
 </script>
 </body>
 </html>
