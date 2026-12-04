@@ -196,20 +196,66 @@ nav{padding-left:8px;padding-right:8px;gap:4px}nav button{min-width:0;padding:9p
 @keyframes reveal{from{opacity:0;transform:scale(.5) rotateY(180deg)}}
 @keyframes flash{0%,100%{opacity:0}22%{opacity:1}}
 @keyframes rise{10%{opacity:1}100%{transform:translateY(-80vh);opacity:0}}
+
+/* ===== 頂部 banner ===== */
+header{display:block;padding-block:8px;background:none;backdrop-filter:none}
+.banner{position:relative;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 10px;border-radius:22px;overflow:hidden;background:linear-gradient(110deg,#ffd9dcf2,#fff3eaf2 48%,#dff1edf2);border:2px solid #fff;box-shadow:0 6px 18px #355d9226,inset 0 0 0 1px #f0b9c455;backdrop-filter:blur(10px)}
+.banner:before{content:"✿";position:absolute;right:34%;top:-17px;font-size:48px;color:#ffb6b955;rotate:15deg;pointer-events:none}
+.banner:after{content:"✿";position:absolute;left:31%;bottom:-13px;font-size:30px;color:#8ac6d155;pointer-events:none}
+.banner>*{position:relative;z-index:1;min-width:0}
+.mark{display:block;position:relative;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #d9577a40;overflow:hidden}
+.mark>svg{position:absolute;inset:7px;width:30px;height:30px}.brand{flex:none}
+.mark .header-logo{position:absolute;inset:0;width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%}
+header h1{flex:1 1 0;margin:0;line-height:1.15;white-space:normal}
+h1 b{display:block;font-size:clamp(15px,4.6vw,21px);color:var(--navy);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1 small{display:block;font-size:clamp(10px,3vw,13px);color:#b5617a;letter-spacing:.22em;white-space:nowrap;overflow:hidden}
+header .pill{display:flex;align-items:center;gap:5px;padding:3px 11px 3px 7px;background:#fffc;border:1px solid #ffc3cc}
+.pill svg{width:22px;height:22px;flex:none}.pill>span{display:block;line-height:1.05;text-align:center}.pill b{display:block;font-size:16px}.pill small{display:block;font-size:9px;color:#b5617a;letter-spacing:.08em}
+@media(max-width:340px){.pill>svg{width:16px;height:16px}header .pill{padding:3px 7px 3px 5px;gap:3px}.mark{width:36px;height:36px}.mark>svg{inset:5px;width:26px;height:26px}.mark .header-logo{width:36px;height:36px}.banner{gap:5px;padding-inline:7px}h1 b{font-size:13.5px;letter-spacing:0}h1 small{letter-spacing:.08em}}
+/* ===== LINE 貼圖 ===== */
+a.line{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+a.line img{width:72px;height:72px;object-fit:contain;flex:none}a.line span{flex:1;min-width:0;line-height:1.45}
+a.line i{flex:none;font-style:normal;background:#06c755;color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:bold}
+/* ===== 左右切換、卡框選擇、相關影片 ===== */
+.viewer{position:relative;touch-action:pan-y}
+.arrow{position:absolute;top:50%;translate:0 -50%;z-index:40;width:36px;height:36px;padding:0;border-radius:50%;font-size:22px;line-height:1;background:#ffffffe8}
+button.arrow:hover:not(:disabled),button.arrow:active:not(:disabled){transform:none}
+.arrow.prev{left:-8px}.arrow.next{right:-8px}.pos{text-align:center;font-size:12px;opacity:.7;margin-top:4px}
+.skins{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:6px}.skins button{padding:5px 11px;font-size:13px}
+.rel{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;text-decoration:none;background:var(--paper);border:1px solid #355d9233;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.4}
+.rel img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.rel span{min-width:0;overflow-wrap:anywhere;text-align:left}
+
+/* ===== 卡包簽名字 ===== */
+.face{gap:2px}.face>.art-main{display:block;width:146px;height:146px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 4px #355d9230)}
+.face>.sign{display:block;width:156px;height:76px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 0 #fff)}
+.tear .sign path,.face svg.sign path{vector-effect:none}
+/* ===== 底部分頁 ===== */
+.wrap{padding-bottom:112px}
+nav{inset:auto 8px calc(8px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;gap:2px;padding:6px;border-radius:26px;border:2px solid #fff;background:linear-gradient(110deg,#ffe1e4f5,#fffaf5f5 48%,#e2f2eef5);box-shadow:0 8px 24px #355d9233,inset 0 0 0 1px #f0b9c455;backdrop-filter:blur(12px)}
+nav button,nav button:hover:not(:disabled),nav button:active:not(:disabled){position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;border:0;border-radius:19px;background:none;box-shadow:none;transform:none;color:#6c7fa3;font-size:12px;line-height:1.2}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover:not(:disabled){color:#fff;background:linear-gradient(135deg,#ff9fae,#c18fa8 45%,#547eaa);box-shadow:0 4px 10px #d9577a55,inset 0 1px 0 #ffffff88}
+nav button[aria-pressed=true] svg{transform:translateY(-1px) scale(1.12)}
+nav button[aria-pressed=true]:after{content:"✿";position:absolute;top:-6px;right:7px;font-size:15px;color:#ffe27a;text-shadow:0 0 3px #d9577a}
+nav .dot{position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#ff4f73;border:1.5px solid #fff}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 <div class="wrap">
-<header><img class="header-logo" id="siteLogo" src="./logo.png" alt="菓花 Logo" onerror="this.style.display='none'" onload="this.style.display='block'"><h1>菓花Kahana線上免費卡包</h1><span class="pill"><b id="pts">0</b> 點</span><button id="snd" data-act="sound"></button></header>
+<header><div class="banner"><span class="brand"><span class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(0 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(72 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(144 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(216 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="12" fill="#ffe27a"/></svg><img class="header-logo" id="siteLogo" src="./logo.png" alt="菓花 Logo" onerror="this.style.display='none'" onload="this.style.display='block'"></span></span><h1><b>菓花 Kahana</b><small>線上免費卡包</small></h1><span class="pill"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(0 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(72 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(144 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(216 50 50)"/><ellipse cx="50" cy="27" rx="17" ry="23" fill="#ff8fa3" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="12" fill="#ffe27a"/></svg><span><b id="pts">0</b><small>花心點數</small></span></span><button id="snd" data-act="sound"></button></div></header>
 <main id="view"></main>
-<footer><a href="https://www.youtube.com/@kahana_vt" target="_blank" rel="noopener">YouTube</a> ・ <a href="https://www.twitch.tv/kahana1009" target="_blank" rel="noopener">Twitch</a> ・ <a href="https://discord.gg/XpySCBQgEJ" target="_blank" rel="noopener">Discord</a> ・ <a href="https://potofu.me/kahana" target="_blank" rel="noopener">所有連結</a>
-<p>免費遊玩，不需登入。紀錄只存在你自己的瀏覽器。<br>目前卡面為示意圖。</p><p><small>© 菓花 Kahana。卡面圖案及下載的卡圖僅供個人收藏與非商業分享（請保留標示），未經同意禁止商用、改作、轉售、冒充原創或用於 AI 訓練。</small></p></footer>
+<footer><a href="https://www.youtube.com/@kahana_vt" target="_blank" rel="noopener">YouTube</a> ・ <a href="https://www.twitch.tv/kahana1009" target="_blank" rel="noopener">Twitch</a> ・ <a href="https://discord.gg/XpySCBQgEJ" target="_blank" rel="noopener">Discord</a> ・ <a href="https://store.line.me/stickershop/product/31865809/zh-Hant" target="_blank" rel="noopener">LINE 貼圖</a> ・ <a href="https://potofu.me/kahana" target="_blank" rel="noopener">所有連結</a>
+<p>免費遊玩，不需登入。紀錄只存在你自己的瀏覽器。</p><p><small>© 菓花 Kahana。卡面圖案及下載的卡圖僅供個人收藏與非商業分享（請保留標示），未經同意禁止商用、改作、轉售、冒充原創或用於 AI 訓練。</small></p></footer>
 </div>
 <nav id="nav"></nav>
 <dialog id="dlg"></dialog>
 <script>
 // ===== 設定區：換卡片只改這裡 =====
 // [id, 卡名, 稀有度, 示意圖示, 分類, 一句話, 圖片路徑(選填，例如 'cards/001.png')]
-let PACK_IMG='';  // 自動讀取 cards/pack.* 作為卡包封面
+// 卡包圖路徑會記在瀏覽器，下次開啟直接顯示（cards/pack.*、pack-full.*、sign.*）
+const ART_KEY='kahana-pack-v1';
+let ART=null;try{ART=JSON.parse(localStorage.getItem(ART_KEY))}catch(e){}
+let PACK_IMG=ART?.pack||'',COVER=ART?.cover||'',SIGN=ART?.sign||'';
+for(const src of [PACK_IMG,COVER,SIGN])if(src)new Image().src=src;
 const RARITY={N:{rate:48,pt:2},R:{rate:30,pt:5},SR:{rate:13,pt:15},SSR:{rate:6,pt:50},UR:{rate:2.4,pt:150},LR:{rate:.6,pt:400}};
 const CARDS=[
 ['n1','今晚九點見','N','moon','日常','大概九點，大概啦。'],['n2','開台準備中','N','mic','直播','麥克風測試，聽得到嗎？'],['n3','熱茶補給','N','cup','日常','先喝一口再解謎。'],['n4','耳機戴好','N','mic','直播','恐怖遊戲請戴耳機。'],['n5','存檔一下','N','key','解謎','沒存檔的人才知道痛。'],['n6','聊天室招手','N','chat','直播','晚安，你來啦。'],['n7','小花貼紙','N','flower','貼紙','貼在筆記本角落。'],['n8','糖果貼紙','N','candy','貼紙','甜的，不能吃。'],
@@ -223,25 +269,34 @@ const CARDS=[
 // 自動依卡號尋找圖片；支援 PNG、JPG、JPEG、WEBP、GIF
 const IMAGE_EXTENSIONS=['png','jpg','jpeg','webp','gif'];
 function imageExists(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(true);img.onerror=()=>resolve(false);img.src=src;});}
+// 同時偵測各副檔名，依清單順序取第一個存在的
 async function findCardImage(name){
-  for(const ext of IMAGE_EXTENSIONS){
-    const src=`./cards/${name}.${ext}`;
-    if(await imageExists(src)) return src;
-  }
-  return '';
+  const list=IMAGE_EXTENSIONS.map(ext=>`./cards/${name}.${ext}`);
+  const ok=await Promise.all(list.map(imageExists));
+  return list[ok.indexOf(true)]||'';
+}
+async function loadPackArt(){
+  const [pack,cover,sign]=await Promise.all(['pack','pack-full','sign'].map(findCardImage));
+  const changed=!ART||pack!==PACK_IMG||cover!==COVER||sign!==SIGN;
+  PACK_IMG=pack;COVER=cover;SIGN=sign;ART={pack,cover,sign};
+  try{localStorage.setItem(ART_KEY,JSON.stringify(ART))}catch(e){}
+  const p=document.querySelector('button.pack');if(changed&&p&&!busy)p.innerHTML=packInner();
 }
 async function loadCardImages(){
   await Promise.all(CARDS.map(async card=>{
     if(!card.img) card.img=await findCardImage(card.no);
   }));
-  PACK_IMG=await findCardImage('pack');
-  COVER=await findCardImage('pack-full');
 }
-let COVER='';  // 有放 cards/pack-full.* 就整面鋪滿卡包
 // ===== 隨機影片：在 videos.txt 一行貼一個網址（後面可空一格接標題），或直接寫在這裡 =====
 let VIDEOS=[];
 const CHANNEL='https://www.youtube.com/@kahana_vt/streams';
 const UPLOADS='UU2tsAkMkZHYud8fmLzT240Q';  // 頻道上傳清單（頻道 ID 的 UC 換成 UU）
+// ===== 卡片相關影片：在 card-videos.txt 一行寫「卡號 網址 標題」；沒寫的卡會連到頻道搜尋 =====
+let CARD_VIDEOS={};
+// 沒指定影片時，用這些關鍵字搜尋你的頻道（依卡片分類，可自行修改）
+const KEYWORDS={'日常':'雜談','直播':'直播','解謎':'解謎','貼紙':'貼圖','創作':'繪圖','歌':'歌','紀念':'紀念','特別':'菓花'};
+async function loadCardVideos(){try{const r=await fetch('./card-videos.txt',{cache:'no-store'});if(!r.ok)return;for(const line of (await r.text()).split('\n')){const [no,u,...t]=line.trim().split(/\s+/);const id=ytId(u||'');if(/^\d+$/.test(no)&&id)CARD_VIDEOS[no.padStart(3,'0')]={id,title:t.join(' ').replace(/[<>&"]/g,'')}}if(result&&!busy&&!dlg.open&&tab==='抽卡')render()}catch(e){}}
+function related(c){const v=CARD_VIDEOS[c.no];return v?`<a class="rel" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" onerror="this.remove()"><span>▶ ${v.title||'看這張卡的相關影片'}</span></a>`:`<a class="rel" href="https://www.youtube.com/@kahana_VT/search?query=${encodeURIComponent(KEYWORDS[c.kind]||c.kind)}" target="_blank" rel="noopener">▶ 看菓花的「${KEYWORDS[c.kind]||c.kind}」相關影片</a>`}
 const SPECIAL=[['new','新卡確定',500],['sr','SR 以上確定',200],['ssr','SSR 以上確定',300]];
 // ===================================
 const order=Object.keys(RARITY),LADDER=[...order,'XR'];
@@ -262,10 +317,10 @@ const BG={N:'#eef2f6',R:'#dff0f3',SR:'#efe6fa',SSR:'#fff3cd',UR:'#ffe3e4',LR:'#f
 const svg=(i,x='')=>`<svg viewBox="0 0 100 100" ${x} aria-hidden="true">${ICON[i]}</svg>`;
 const $=s=>document.querySelector(s),view=$('#view'),dlg=$('#dlg');
 const KEY='kahana-gacha-v1';
-const fresh=()=>({ver:2,pts:0,draws:0,own:{},lb:{},fav:{},got:{},ten:false,mode:'full',sound:true});
+const fresh=()=>({ver:2,pts:0,draws:0,own:{},lb:{},fav:{},got:{},skin:{},ten:false,mode:'full',sound:true});
 const num=v=>Number.isFinite(v)&&v>0?Math.floor(v):0;
 function clean(d){if(!d||typeof d.own!='object'||!d.own)throw 0;const s=fresh();s.pts=num(d.pts);s.draws=num(d.draws)||num(d.packs)*5;
- for(const c of CARDS){const raw=num(d.own[c.id]);if(!raw)continue;const oldLevel=Math.min(num(d.lb?.[c.id]),d.ver===2?maxLB(c):raw-1,maxLB(c));const n=d.ver===2?raw:Math.max(1,raw-oldLevel);s.own[c.id]=n;s.lb[c.id]=oldLevel;if(d.fav?.[c.id])s.fav[c.id]=1}
+ for(const c of CARDS){const raw=num(d.own[c.id]);if(!raw)continue;const oldLevel=Math.min(num(d.lb?.[c.id]),d.ver===2?maxLB(c):raw-1,maxLB(c));const n=d.ver===2?raw:Math.max(1,raw-oldLevel);s.own[c.id]=n;s.lb[c.id]=oldLevel;const k=d.skin?.[c.id],ki=LADDER.indexOf(k);if(ki>=LADDER.indexOf(c.r)&&ki<=LADDER.indexOf(c.r)+oldLevel)s.skin[c.id]=k;if(d.fav?.[c.id])s.fav[c.id]=1}
  for(const a of ACH)if(d.got?.[a[0]])s.got[a[0]]=1;if(['full','sr','skip'].includes(d.mode))s.mode=d.mode;s.sound=d.sound!==false;s.ten=d.ten===true;return s}
 const maxLB=c=>LADDER.length-1-LADDER.indexOf(c.r);
 const count=r=>CARDS.filter(c=>(!r||c.r===r)&&S.own[c.id]).length;
@@ -273,7 +328,7 @@ const total=r=>CARDS.filter(c=>!r||c.r===r).length;
 const best=()=>Math.max(0,...CARDS.map(c=>S.lb[c.id]?LADDER.indexOf(c.r)+S.lb[c.id]:0));
 const xrCount=()=>CARDS.filter(c=>(S.lb[c.id]||0)>=maxLB(c)).length;
 const xrRarityCount=()=>order.filter(r=>CARDS.some(c=>c.r===r&&(S.lb[c.id]||0)>=maxLB(c))).length;
-// [名稱, 說明, 目前值, 目標, 獎勵點數]
+// [名稱, 說明, 目前值, 目標, 獎勵花心點數]
 const ACH=[['第一抽','抽出第一張卡',()=>S.draws,1,10],['常客','合計抽 50 張',()=>S.draws,50,30],['花園熟客','合計抽 300 張',()=>S.draws,300,100],['菓花中毒','合計抽 1000 張',()=>S.draws,1000,300],
 ['金光閃閃','持有 1 張 SSR',()=>count('SSR'),1,30],['紅色衝擊','持有 1 張 UR',()=>count('UR'),1,60],['傳說降臨','持有 1 張 LR',()=>count('LR'),1,150],
 ['收藏家','收集 12 種卡',()=>count(),12,50],['全圖鑑','收集全部卡片',()=>count(),CARDS.length,500],['極限突破','讓任一卡框升到 XR',()=>CARDS.some(c=>(S.lb[c.id]||0)>=maxLB(c))?1:0,1,200],
@@ -291,17 +346,24 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('#pt
 let ac;function beep(rank){if(!S.sound)return;try{ac=ac||new AudioContext();[523,659,784,1047,1319].slice(0,2+Math.min(3,rank)).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
 
 const frame=c=>LADDER[LADDER.indexOf(c.r)+(S.lb[c.id]||0)];
+// 目前選擇顯示的卡框（沒選就用最高階）
+const shown=c=>S.skin?.[c.id]||frame(c);
 const LOGO=`<img class="clogo" src="./logo.png" alt="" onerror="this.remove()">`;
 const art=c=>`<span class="art" style="--bg:${BG[c.r]}">${c.img?`<img src="${c.img}" alt="">`:svg(c.icon)}</span>`;
-const mini=(c,badge='',f=frame(c),i=0)=>`<button class="card ${f} g-${f}" data-id="${c.id}" aria-label="${c.name} ${f}" style="animation-delay:${i*60}ms">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<span class="in"><span class="top"><span>${c.name}</span><span class="tag">${f}</span></span>${art(c)}<span class="foot">${LOGO}<span class="no">No.${c.no}</span></span></span></button>`;
-const full=(c,badge='',f=frame(c))=>`<div class="card full ${f}">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<div class="in"><div class="top"><span>${c.name}</span><span class="tag">${f}</span></div>${art(c)}<div class="meta"><span>${c.kind}</span><span>@kahana_vt</span></div><p>${c.text}</p><div class="foot">${LOGO}<span class="no">KAHANA ・ No.${c.no} / ${String(CARDS.length).padStart(3,'0')}</span></div></div></div>`;
-const share=c=>`<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`我在菓花卡包抽到【${frame(c)}】${c.name}！ #菓花卡包`)}">分享到 X</a>`;
+const mini=(c,badge='',f=shown(c),i=0)=>`<button class="card ${f} g-${f}" data-id="${c.id}" aria-label="${c.name} ${f}" style="animation-delay:${i*60}ms">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<span class="in"><span class="top"><span>${c.name}</span><span class="tag">${f}</span></span>${art(c)}<span class="foot">${LOGO}<span class="no">No.${c.no}</span></span></span></button>`;
+const full=(c,badge='',f=shown(c))=>`<div class="card full ${f}">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<div class="in"><div class="top"><span>${c.name}</span><span class="tag">${f}</span></div>${art(c)}<div class="meta"><span>${c.kind}</span><span>@kahana_vt</span></div><p>${c.text}</p><div class="foot">${LOGO}<span class="no">KAHANA ・ No.${c.no} / ${String(CARDS.length).padStart(3,'0')}</span></div></div></div>`;
+const shareText=c=>`我在菓花卡包抽到【${shown(c)}】${c.name}！ #菓花卡包`;
+const siteUrl=()=>/^https?:/.test(location.protocol)?location.origin+location.pathname:'';
+const share=c=>`<a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/tweet?text=${encodeURIComponent(shareText(c))}${siteUrl()?'&url='+encodeURIComponent(siteUrl()):''}">分享到 X</a><button data-copy="${c.id}">複製貼文</button>`;
+function copyShare(b){const c=CARDS.find(c=>c.id===b.dataset.copy),t=shareText(c)+(siteUrl()?'\n'+siteUrl():'');
+ const manual=()=>{const a=document.createElement('textarea');a.value=t;a.readOnly=true;b.parentNode.after(a);a.select()};
+ try{navigator.clipboard.writeText(t).then(()=>b.textContent='已複製 ✓',manual)}catch(e){manual()}}
 
 const pick=l=>l[Math.floor(Math.random()*l.length)];
 function roll(min=0,onlyNew=false){const ok=r=>CARDS.some(c=>c.r===r&&(!onlyNew||!S.own[c.id]));const pool=order.slice(min).filter(ok);
  let x=Math.random()*pool.reduce((a,r)=>a+RARITY[r].rate,0),r=pool[pool.length-1];for(const k of pool){x-=RARITY[k].rate;if(x<0){r=k;break}}
  return pick(CARDS.filter(c=>c.r===r&&(!onlyNew||!S.own[c.id])))}
-let tab='抽卡',result=null,busy=false,last='1',filter='全部',state='all',q='',original=false;
+let tab='抽卡',result=null,busy=false,last='1',filter='全部',state='all',q='';
 function draw(type){if(busy)return;const sp=SPECIAL.find(s=>s[0]===type);
  if(type==='10'&&!S.ten)return;
  if(sp){if(S.pts<sp[2]||(type==='new'&&count()===CARDS.length))return;S.pts-=sp[2]}
@@ -328,30 +390,47 @@ async function randomVideo(box){
  if(!box.isConnected)return;box.innerHTML='<div></div><button data-yt="next" disabled>換一支</button>';const next=box.querySelector('button');
  new YT.Player(box.firstChild,{width:'100%',height:'100%',playerVars:{listType:'playlist',list:UPLOADS,playsinline:1},events:{onReady:e=>{const p=e.target;let n=0;(function go(){const ids=p.getPlaylist();if(ids?.length){const jump=()=>p.playVideoAt(Math.floor(Math.random()*ids.length));jump();next.disabled=false;next.onclick=jump}else if(++n<20&&box.isConnected)setTimeout(go,300)})()},onError:()=>next.click()}})}
 const wall=()=>{const t=c=>`<div class="thumb ${c.r}"><span>${c.img?`<img src="${c.img}" alt="">`:svg(c.icon)}</span></div>`;return `<div class="wall" aria-hidden="true">${[0,1,2].map(i=>{const l=CARDS.filter((_,k)=>k%3===i).map(t).join('');return `<div class="lane">${l}${l}</div>`}).join('')}</div>`};
+const SIGN_SVG=`<svg class="sign" viewBox="0 0 260 142" role="img" aria-label="菓花"><g fill="none" stroke="#2f4f80" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M30 38C55 33 88 27 116 22"/><path d="M57 17C58 27 56 38 50 47"/><path d="M88 11C87 22 88 32 92 40"/><path d="M56 51C57 60 58 69 61 76"/><path d="M56 52C69 49 83 45 93 45C95 49 90 62 86 72"/><path d="M60 64C69 62 78 60 87 58"/><path d="M59 76C69 74 78 72 86 70"/><path d="M74 47C74 70 75 98 71 122"/><path d="M24 94C54 88 92 81 124 79"/><path d="M71 90C62 102 46 112 28 117"/><path d="M76 88C86 100 98 108 118 108"/><path d="M142 34C168 29 200 23 232 17"/><path d="M169 13C170 23 167 34 161 43"/><path d="M203 7C201 18 203 28 207 35"/><path d="M172 49C164 64 152 77 136 87"/><path d="M159 69C160 82 159 98 155 115"/><path d="M226 52C215 63 201 73 183 80"/><path d="M190 50C188 68 184 92 190 102C197 112 218 107 232 103C238 101 240 93 240 86"/><path d="M12 134C70 124 160 114 250 112C226 118 196 122 178 130"/></g><g fill="#e8798f"><path d="M16 47Q16 60 25.75 60Q16 60 16 73Q16 60 6.25 60Q16 60 16 47Z"/><path d="M247 45Q247 54 253.75 54Q247 54 247 63Q247 54 240.25 54Q247 54 247 45Z"/><path d="M126 3Q126 10 131.25 10Q126 10 126 17Q126 10 120.75 10Q126 10 126 3Z"/></g></svg>`;
+const pimg=(src,cls='')=>`<img class="${cls}" src="${src}" alt="" fetchpriority="high" onerror="this.style.visibility='hidden'">`;
+const packInner=()=>`<span class="layer body">${COVER?pimg(COVER,'cover'):''}</span><span class="layer lid"></span><span class="cut"></span><span class="face">${COVER?'':`${PACK_IMG?pimg(PACK_IMG,'art-main'):ART?svg('flower','class="art-main"'):'<span class="art-main"></span>'}${SIGN?pimg(SIGN,'sign'):SIGN_SVG}`}<small>VOL.01 ・ ${CARDS.length} 種</small></span>${LOGO.replace('clogo','packlogo')}`;
 function list(){const l=CARDS.filter(c=>(filter==='全部'||c.r===filter)&&(!q||c.name.includes(q)||c.no.includes(q))&&(state==='all'||(state==='own'&&S.own[c.id])||(state==='miss'&&!S.own[c.id])||(state==='dup'&&S.own[c.id]>1&&(S.lb[c.id]||0)<maxLB(c))||(state==='fav'&&S.fav[c.id])));
  return l.length?l.map(c=>S.own[c.id]?mini(c,S.own[c.id]>1?'×'+S.own[c.id]:''):`<div class="miss">？<small>${c.r} No.${c.no}</small></div>`).join(''):'<p>這個條件下沒有卡片。</p>'}
 const bar=(v,m)=>`<progress value="${v}" max="${m}"></progress>`;
 const PAGES={
 '抽卡'(){if(result){const one=result.length===1,h=result[0];
-  return `<div class="center">${one?`<div class="shine g-${frame(h.c)}">${full(h.c,h.isNew?'NEW':'')}</div><div class="row" style="margin-top:12px"><button data-id="${h.c.id}">詳細資料</button>${share(h.c)}</div>`:`<h2>10 連結果</h2><div>新卡 ${result.filter(g=>g.isNew).length} 張</div><div class="ten">${result.map((g,i)=>mini(g.c,g.isNew?'NEW':'',frame(g.c),i)).join('')}</div><div>點卡片看詳細資料</div>`}
+  return `<div class="center">${one?`<div class="shine g-${shown(h.c)}">${full(h.c,h.isNew?'NEW':'')}</div><div class="row" style="margin-top:12px"><button data-id="${h.c.id}">詳細資料</button>${share(h.c)}</div>${related(h.c)}`:`<h2>10 連結果</h2><div>新卡 ${result.filter(g=>g.isNew).length} 張</div><div class="ten">${result.map((g,i)=>mini(g.c,g.isNew?'NEW':'',shown(g.c),i)).join('')}</div><div>點卡片看詳細資料</div>`}
   <button class="main big" data-draw="${last}" ${can(last)?'':'disabled'}>再抽一次</button><button class="big" data-act="back">回卡包</button>${vodBox()}</div>`}
- return `<div class="center"><h2>撕開卡包，收集菓花</h2><div class="hero">${wall()}<div class="stage3d"><button class="pack" data-draw="1" aria-label="撕開卡包"><span class="layer body">${COVER?`<img class="cover" src="${COVER}" alt="">`:''}</span><span class="layer lid"></span><span class="cut"></span><span class="face">${COVER?'':`${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b>`}<small>VOL.01 ・ ${CARDS.length} 種</small></span>${LOGO.replace('clogo','packlogo')}</button></div></div>
- <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two">${S.ten?'<button data-draw="10">10 連抽<br><small>已解鎖・第 10 張 R 以上</small></button>':`<button data-act="unlock10" ${S.pts>=100?'':'disabled'}>🔒 解鎖 10 連抽<br><small>100 點・永久開放</small></button>`}${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
+ return `<div class="center"><h2>撕開卡包，收集菓花</h2><div class="hero">${wall()}<div class="stage3d"><button class="pack" data-draw="1" aria-label="撕開卡包">${packInner()}</button></div></div>
+ <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two">${S.ten?'<button data-draw="10">10 連抽<br><small>已解鎖・第 10 張 R 以上</small></button>':`<button data-act="unlock10" ${S.pts>=100?'':'disabled'}>🔒 解鎖 10 連抽<br><small>100 花心點數・永久開放</small></button>`}${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 花心點數</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}<div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
- <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：花 100 點解鎖一次，之後永久免費使用。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>${vodBox()}`},
-'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" value="0" data-batch-id="${c.id}"></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
+ <a class="panel line" href="https://store.line.me/stickershop/product/31865809/zh-Hant" target="_blank" rel="noopener"><img src="https://stickershop.line-scdn.net/stickershop/v1/product/31865809/LINEStorePC/main.png" alt="" onerror="this.remove()"><span><b>菓花 LINE 動畫貼圖</b><br><small>菓花Kahana vtuber✿動畫貼圖_1.0</small></span><i>去看看</i></a>
+ <div class="panel"><b>機率與花心點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉成花心點數；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>花心點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 花心點數。</li><li>10 連抽：花 100 花心點數解鎖一次，之後永久免費使用。</li><li>新卡確定：消耗 500 花心點數。</li><li>SR 以上確定：消耗 200 花心點數。</li><li>SSR 以上確定：消耗 300 花心點數。</li><li>分解重複卡：依稀有度取得花心點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的花心點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還花心點數。</li></ul><small>抽卡獲得重複卡不會自動轉成花心點數；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>${vodBox()}`},
+'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得花心點數；每種卡片至少保留最後 1 張。</p><p>目前花心點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 花心點數</small><label>分解數量 <input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" value="0" data-batch-id="${c.id}"></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加花心點數。</small></div>`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
  <div class="tools"><select id="state" aria-label="狀態">${[['all','全部狀態'],['own','已收集'],['miss','未收集'],['dup','可突破'],['fav','我的收藏']].map(([k,n])=>`<option value="${k}" ${state===k?'selected':''}>${n}</option>`).join('')}</select><input id="q" placeholder="搜尋卡名或編號" aria-label="搜尋" value="${q.replace(/[&"<]/g,'')}"></div><div class="grid" id="grid">${list()}</div>`},
-'成就'(){const n=ACH.filter(a=>S.got[a[0]]).length;return `<h2>成就 ${n} / ${ACH.length}</h2>${bar(n,ACH.length)}${ACH.map(([name,d,v,m,p])=>{const done=S.got[name],ready=!done&&v()>=m;return `<div class="panel ach"><div><b>${done?'✓ ':''}${name}</b><br>${d}${done?'':`<br>${bar(Math.min(v(),m),m)}<small>${Math.min(v(),m)} / ${m}</small>`}</div><div class="center">+${p} 點<br>${ready?`<button class="main" data-claim="${name}">領取</button>`:done?'<small>已領取</small>':''}</div></div>`}).join('')}`},
+'成就'(){const n=ACH.filter(a=>S.got[a[0]]).length;return `<h2>成就 ${n} / ${ACH.length}</h2>${bar(n,ACH.length)}${ACH.map(([name,d,v,m,p])=>{const done=S.got[name],ready=!done&&v()>=m;return `<div class="panel ach"><div><b>${done?'✓ ':''}${name}</b><br>${d}${done?'':`<br>${bar(Math.min(v(),m),m)}<small>${Math.min(v(),m)} / ${m}</small>`}</div><div class="center">+${p} 花心點數<br>${ready?`<button class="main" data-claim="${name}">領取</button>`:done?'<small>已領取</small>':''}</div></div>`}).join('')}`},
 '存檔'(){return `<h2>存檔搬家</h2><div class="panel"><p>換手機或瀏覽器前，先把存檔文字複製起來。</p><textarea id="io" aria-label="存檔文字" placeholder="按「產生並複製」，或把舊存檔貼在這裡"></textarea><div class="row"><button data-act="export">產生並複製</button><button data-act="import">匯入（覆蓋目前進度）</button></div><div id="msg" role="status"></div></div>`}};
 const can=k=>{if(k==='10')return S.ten;const s=SPECIAL.find(x=>x[0]===k);return !s||(S.pts>=s[2]&&!(k==='new'&&count()===CARDS.length))};
-function render(){const ready=ACH.some(a=>!S.got[a[0]]&&a[2]()>=a[3]);$('#nav').innerHTML=Object.keys(PAGES).map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${k}${k==='成就'&&ready?' ●':''}</button>`).join('');view.innerHTML=PAGES[tab]();save()}
+const NAV_ICON=Object.fromEntries(Object.entries({
+'抽卡':'<rect x="8" y="4" width="11" height="16" rx="2"/><path d="M5.5 6.5 4 7a2 2 0 0 0-1 2.500L6.500 18M13.500 9v6M10.500 12h6"/>',
+'分解':'<path d="M12 3 20 9l-8 12L4 9zM4 9h16M9 9l3 12 3-12-3-6z"/>',
+'圖鑑':'<path d="M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/>',
+'成就':'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3.500 4.500M17 6h3c0 3-1 4-3.500 4.500M12 14v4M8 20h8"/>',
+'存檔':'<path d="M5 4h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/>'
+}).map(([k,p])=>[k,`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`]));
+function render(){const ready=ACH.some(a=>!S.got[a[0]]&&a[2]()>=a[3]);$('#nav').innerHTML=Object.keys(PAGES).map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${NAV_ICON[k]}<span>${k}</span>${k==='成就'&&ready?'<i class="dot" aria-label="有可領取的獎勵"></i>':''}</button>`).join('');view.innerHTML=PAGES[tab]();save()}
 
-function detail(id){const c=CARDS.find(c=>c.id===id);if(!c)return;const l=S.lb[id]||0,spare=Math.max(0,(S.own[id]||0)-1),f=frame(c),max=l>=maxLB(c),canDismantle=(S.own[id]||0)>1;
- dlg.innerHTML=`<div style="position:sticky;top:0;z-index:2;text-align:right;height:0"><button data-act="close" aria-label="關閉">✕</button></div><div style="padding-top:44px">${full(c,'',original?c.r:f)}</div><div class="stats" style="margin-top:12px"><div>持有<b>${S.own[id]||0} 張</b></div><div>可用同名卡<b>${spare} 張</b></div><div>目前卡框<b>${f}</b></div></div>
- ${l?`<div class="row" style="margin-top:8px"><button data-look="0" data-card="${id}" aria-pressed="${!original}">升階特效</button><button data-look="1" data-card="${id}" aria-pressed="${original}">原版卡面</button></div>`:''}
+let nav=[];
+function step(n){const i=nav.indexOf(dlg.dataset.id);if(i<0||nav.length<2||dlg.querySelector('.fx'))return;detail(nav[(i+n+nav.length)%nav.length])}
+let sx=null,sy=0,swiped=0;
+dlg.addEventListener('pointerdown',e=>{sx=e.target.closest?.('.viewer')&&!e.target.closest('button')?e.clientX:null;sy=e.clientY});
+dlg.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.clientY-sy))step(dx<0?1:-1)});
+document.addEventListener('keydown',e=>{if(dlg.open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
+function detail(id){const c=CARDS.find(c=>c.id===id);if(!c)return;dlg.dataset.id=id;const at=nav.indexOf(id),many=at>=0&&nav.length>1;const l=S.lb[id]||0,spare=Math.max(0,(S.own[id]||0)-1),f=frame(c),look=shown(c),max=l>=maxLB(c),canDismantle=(S.own[id]||0)>1;
+ dlg.innerHTML=`<div style="position:sticky;top:0;z-index:2;text-align:right;height:0"><button data-act="close" aria-label="關閉">✕</button></div><div style="padding-top:44px"><div class="viewer">${full(c,'',look)}${many?'<button class="arrow prev" data-step="-1" aria-label="上一張">‹</button><button class="arrow next" data-step="1" aria-label="下一張">›</button>':''}</div>${many?`<div class="pos">${at+1} / ${nav.length}・左右滑動換卡</div>`:''}</div> ${l?`<div class="center" style="margin-top:8px"><small>選擇顯示與下載的卡框</small><div class="skins">${LADDER.slice(LADDER.indexOf(c.r),LADDER.indexOf(f)+1).map(r=>`<button data-skin="${r}" data-card="${id}" aria-pressed="${r===look}">${r}${r===c.r?' 原版':''}</button>`).join('')}</div></div>`:''}${related(c)}
+<div class="stats" style="margin-top:12px"><div>持有<b>${S.own[id]||0} 張</b></div><div>可用同名卡<b>${spare} 張</b></div><div>突破到<b>${f}</b></div></div>
  <div class="panel center"><b>限界突破</b><br><small>消耗 1 張同名卡，卡框升 1 階。機率與圖鑑稀有度不變。</small><div class="ladder">${LADDER.map((r,i)=>`<span class="${r} ${i>=LADDER.indexOf(c.r)&&i<=LADDER.indexOf(f)?'on':''}">${r}</span>`).join('')}</div>${max?'已達 XR':`<button class="main" data-lb="${id}" ${spare>0?'':'disabled'}>突破 → ${LADDER[LADDER.indexOf(f)+1]}</button>`}</div>
- <div class="panel center"><b>卡片分解</b><br><small>分解 1 張可獲得 ${RARITY[c.r].pt} 點；最後 1 張不可分解。</small><br><button data-dismantle="${id}" ${canDismantle?'':'disabled'}>分解 1 張（+${RARITY[c.r].pt} 點）</button></div>
+ <div class="panel center"><b>卡片分解</b><br><small>分解 1 張可獲得 ${RARITY[c.r].pt} 花心點數；最後 1 張不可分解。</small><br><button data-dismantle="${id}" ${canDismantle?'':'disabled'}>分解 1 張（+${RARITY[c.r].pt} 花心點數）</button></div>
  <div class="row" style="margin-top:10px"><button data-img="${id}">存卡圖</button>${share(c)}<button data-fav="${id}" aria-pressed="${!!S.fav[id]}">${S.fav[id]?'♥ 已收藏':'♡ 收藏'}</button></div><div class="center"><small>下載的卡圖僅供個人收藏與分享，著作權屬菓花 Kahana 所有；禁止商用、改作、轉售與 AI 訓練。</small></div><div id="shot" class="center" role="status"></div>`;
  if(!dlg.open)dlg.showModal()}
 function upgradeFx(c,from,to){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -371,7 +450,7 @@ function box(x,X,Y,w,h,r,fill,stroke,lw=1){x.beginPath();x.moveTo(X+r,Y);x.arcTo
 function cover(x,im,X,Y,w,h){const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,X,Y,w,h)}
 function wrap(x,t,w){const l=[''];for(const ch of t){if(x.measureText(l[l.length-1]+ch).width>w)l.push('');l[l.length-1]+=ch}return l}
 async function cardImage(id){const c=CARDS.find(c=>c.id===id),out=$('#shot');try{
- const f=original?c.r:frame(c),xr=f==='XR',W=300,H=xr?420:448,K=3,P=xr?10:13;
+ const f=shown(c),xr=f==='XR',W=300,H=xr?420:448,K=3,P=xr?10:13;
  const cv=document.createElement('canvas');cv.width=W*K;cv.height=H*K;const x=cv.getContext('2d');x.scale(K,K);
  const font=(px,b)=>x.font=`${b?'bold ':''}${px}px Huninn,"PingFang TC","Microsoft JhengHei",sans-serif`;
  try{await document.fonts.load('16px Huninn',c.name+c.text)}catch(e){}
@@ -432,15 +511,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.mode){S.mode=d.mode;render()}
  else if(d.filter){filter=d.filter;render()}
  else if(d.claim){const a=ACH.find(a=>a[0]===d.claim);if(!S.got[a[0]]&&a[2]()>=a[3]){S.got[a[0]]=1;S.pts+=a[4];beep(1);render()}}
- else if(d.id){original=false;detail(d.id)}
- else if(d.look){original=d.look==='1';detail(d.card)}
- else if(d.lb){const c=CARDS.find(c=>c.id===d.lb),l=S.lb[c.id]||0;if(c&&l<maxLB(c)&&(S.own[c.id]||0)>1){S.own[c.id]--;S.lb[c.id]=l+1;save();original=false;beep(l+1>=maxLB(c)?4:2);render();detail(c.id);upgradeFx(c,LADDER[LADDER.indexOf(c.r)+l],frame(c))}}
- else if(d.dismantle){const c=CARDS.find(c=>c.id===d.dismantle);if(c&&(S.own[c.id]||0)>1&&confirm(`確定分解「${c.name}」1 張？將獲得 ${RARITY[c.r].pt} 點。`)){S.own[c.id]--;S.pts+=RARITY[c.r].pt;save();render();detail(c.id)}}
+ else if(d.id){nav=[...new Set([...view.querySelectorAll('.card[data-id]')].map(e=>e.dataset.id))];detail(d.id)}
+ else if(d.step)step(+d.step)
+ else if(d.skin){const c=CARDS.find(c=>c.id===d.card);if(d.skin===frame(c))delete S.skin[c.id];else S.skin[c.id]=d.skin;render();detail(c.id)}
+ else if(d.lb){const c=CARDS.find(c=>c.id===d.lb),l=S.lb[c.id]||0;if(c&&l<maxLB(c)&&(S.own[c.id]||0)>1){S.own[c.id]--;S.lb[c.id]=l+1;delete S.skin[c.id];save();beep(l+1>=maxLB(c)?4:2);render();detail(c.id);upgradeFx(c,LADDER[LADDER.indexOf(c.r)+l],frame(c))}}
+ else if(d.dismantle){const c=CARDS.find(c=>c.id===d.dismantle);if(c&&(S.own[c.id]||0)>1&&confirm(`確定分解「${c.name}」1 張？將獲得 ${RARITY[c.r].pt} 花心點數。`)){S.own[c.id]--;S.pts+=RARITY[c.r].pt;save();render();detail(c.id)}}
  else if(d.fav){S.fav[d.fav]?delete S.fav[d.fav]:S.fav[d.fav]=1;render();detail(d.fav)}
  else if(d.img)cardImage(d.img)
- else if(d.act==='batch-dismantle'){const fields=[...document.querySelectorAll('.batch-qty')];let chosen=[],points=0,total=0;for(const input of fields){const id=input.dataset.batchId,c=CARDS.find(x=>x.id===id),max=Math.max(0,(S.own[id]||0)-1),qty=Math.floor(Number(input.value)||0);if(!c||qty<0||qty>max){alert('分解數量超出可分解範圍，請重新確認。');return}if(qty){chosen.push({c,qty});points+=qty*RARITY[c.r].pt;total+=qty}}if(!total){alert('請先輸入要分解的數量。');return}const summary=chosen.map(x=>`${x.c.name} ×${x.qty}`).join('、');if(confirm(`確定批次分解 ${total} 張卡片？\n${summary}\n將獲得 ${points} 點。\n每種卡片至少保留 1 張。`)){for(const x of chosen)S.own[x.c.id]-=x.qty;S.pts+=points;save();render()}}
+ else if(d.act==='batch-dismantle'){const fields=[...document.querySelectorAll('.batch-qty')];let chosen=[],points=0,total=0;for(const input of fields){const id=input.dataset.batchId,c=CARDS.find(x=>x.id===id),max=Math.max(0,(S.own[id]||0)-1),qty=Math.floor(Number(input.value)||0);if(!c||qty<0||qty>max){alert('分解數量超出可分解範圍，請重新確認。');return}if(qty){chosen.push({c,qty});points+=qty*RARITY[c.r].pt;total+=qty}}if(!total){alert('請先輸入要分解的數量。');return}const summary=chosen.map(x=>`${x.c.name} ×${x.qty}`).join('、');if(confirm(`確定批次分解 ${total} 張卡片？\n${summary}\n將獲得 ${points} 花心點數。\n每種卡片至少保留 1 張。`)){for(const x of chosen)S.own[x.c.id]-=x.qty;S.pts+=points;save();render()}}
  else if(d.act==='unlock10'){if(!S.ten&&S.pts>=100){S.pts-=100;S.ten=true;beep(3);render()}}
  else if(d.act==='rand')randomVideo(b.parentNode);
+ else if(d.copy)copyShare(b);
  else if(d.act==='close')dlg.close();
  else if(d.act==='back'){result=null;render()}
  else if(d.act==='sound'){S.sound=!S.sound;save()}
@@ -448,8 +529,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.act==='import'){const m=$('#msg');try{S=clean(JSON.parse($('#io').value));save();m.textContent='匯入完成'}catch(x){m.textContent='讀不懂這段存檔，請確認有完整貼上'}}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();$('#grid').innerHTML=list()}else if(e.target.id==='state'){state=e.target.value;$('#grid').innerHTML=list()}});
 render();
-loadCardImages().then(()=>{if(!busy&&!dlg.open&&(tab==='抽卡'&&!result||tab==='圖鑑'))render()});
+loadPackArt().then(loadCardImages).then(()=>{if(busy||dlg.open)return;if(tab==='圖鑑')render();else if(tab==='抽卡'&&!result){const w=$('.wall');if(w)w.outerHTML=wall()}});
 loadVideos();
+loadCardVideos();
 </script>
 </body>
 </html>
