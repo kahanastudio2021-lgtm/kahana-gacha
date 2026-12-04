@@ -34,11 +34,6 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .center{text-align:center}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two button{border-radius:14px;line-height:1.35}
 .big{width:100%;margin-top:12px;padding:13px;font-size:18px}
-.pack{width:200px;height:290px;margin:14px auto 0;border:1px solid #ffffffdd;border-radius:14px;padding:0;position:relative;overflow:hidden;background:linear-gradient(118deg,#d9e6e2 0%,#f8e3df 22%,#f7eee0 42%,#d7e9e5 65%,#d8d5e9 84%,#f5dfe2 100%);background-size:260% 100%;box-shadow:inset 0 1px 4px #ffffffcc,0 12px 22px #355d9214,0 3px 8px #8c6c8010;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(0);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;animation:float 4.8s ease-in-out infinite,holo 6s linear infinite}
-.pack:before,.pack:after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#fff9 0 4px,#fff2 4px 8px)}.pack:before{top:0}.pack:after{bottom:0}
-.pack:hover,.pack:focus-visible{animation-play-state:paused;transform:translateY(-3px);box-shadow:inset 0 1px 4px #ffffffdd,0 14px 25px #355d921c,0 4px 9px #8c6c8014}.pack:active{transform:translateY(1px);box-shadow:inset 0 1px 5px #355d9218,0 5px 12px #355d9218}.pack svg,.pack img{width:130px;height:130px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 4px #355d9233)}.pack b,.pack small{position:relative;z-index:1;text-shadow:0 1px 0 #fff9}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
-.pack:after{box-shadow:0 -1px 0 #ffffffaa}.pack:focus-visible{outline:3px solid #d99bb0;outline-offset:4px}.pack.tear{animation:shake .25s 3}
-@keyframes float{50%{transform:translateY(-8px)}}@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes holo{to{background-position:260% 0}}@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 .N{--c:#c9d3df}.R{--c:var(--sky)}.SR{--c:#b99be0}
 .SSR{--c:linear-gradient(135deg,#b88a35 0%,#fff0b8 22%,#e3bd67 48%,#fff8dc 70%,#b88a35 100%)}
@@ -95,7 +90,76 @@ dialog{border:0;border-radius:18px;background:var(--cream);color:var(--ink);widt
 dialog::backdrop{background:#1b2c4bcc}dialog img.out{display:block;margin:8px auto;max-width:100%}
 a{color:var(--navy)}a.btn{display:inline-block;text-decoration:none;background:var(--paper);border:2px solid #355d9233;border-radius:99px;padding:7px 14px}
 footer{margin-top:28px;text-align:center;font-size:13px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== 流動背景 ===== */
+body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 25%,#ffb6b970,#ffb6b900 30%),radial-gradient(circle at 82% 35%,#8ac6d160,#8ac6d100 32%),radial-gradient(circle at 35% 78%,#bbded670,#bbded600 30%),radial-gradient(circle at 75% 80%,#d9c6ee60,#d9c6ee00 28%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(7%,-6%) scale(1.12)}}
+.hero{position:relative;margin:0 -16px;padding:10px 0 4px;isolation:isolate}
+.wall{position:absolute;inset:0 -30%;z-index:-1;display:flex;flex-direction:column;justify-content:center;gap:10px;transform:rotate(-6deg);opacity:.75;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}
+.lane{display:flex;width:max-content;animation:slide 38s linear infinite}.lane:nth-child(2){animation-direction:reverse;animation-duration:46s}
+.thumb{width:66px;height:90px;margin-right:10px;border-radius:8px;padding:4px;background:var(--c);flex:none;filter:blur(1.2px);box-shadow:0 4px 10px #355d9230}
+.thumb span{display:flex;width:100%;height:100%;border-radius:5px;background:#fffaf7;align-items:center;justify-content:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.thumb svg{width:70%}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* ===== 立體鋁箔包 ===== */
+.stage3d{--glow:#fff;perspective:800px;width:214px;margin:6px auto;position:relative}
+.stage3d:before{content:"";position:absolute;inset:-30px -45px 10px;z-index:0;border-radius:50%;background:radial-gradient(closest-side,var(--glow),#fff0);opacity:0;pointer-events:none}
+.stage3d:after{content:"";display:block;height:18px;margin:14px 18px 0;border-radius:50%;background:radial-gradient(closest-side,#355d9266,#355d9200);animation:shadow 4s ease-in-out infinite}
+button.pack,button.pack:hover:not(:disabled),button.pack:active:not(:disabled){display:block;position:relative;z-index:1;width:214px;height:340px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-14deg));transition:transform .15s;animation:float 4s ease-in-out infinite;touch-action:pan-y;filter:drop-shadow(2px 0 0 #c3ccd8) drop-shadow(2px 1px 0 #98a8bd) drop-shadow(1px 1px 0 #7488a3) drop-shadow(8px 14px 14px #355d9240)}
+.layer{position:absolute;inset:0;background:linear-gradient(125deg,#e9edf4,#fff 24%,#fbe3e6 40%,#e4f3ee 56%,#dcebf6 70%,#fff 84%,#e6e2f2);background-size:260% 100%;animation:foil 5s ease-in-out infinite alternate}
+.layer:before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(90deg,#fff 0 2px,#8d9bb055 2px 4px,#d5dce8aa 4px 6px) top/100% 34px no-repeat,repeating-linear-gradient(90deg,#fff 0 2px,#8d9bb055 2px 4px,#d5dce8aa 4px 6px) bottom/100% 34px no-repeat,linear-gradient(180deg,#0000 33px,#355d9250 34px,#fff 39px,#fff0 52px,#fff0 calc(100% - 52px),#fff calc(100% - 39px),#355d9250 calc(100% - 34px),#0000 calc(100% - 33px)),linear-gradient(90deg,#4c5f7d80,#fff0 11%,#ffffffd0 18%,#fff0 27%,#355d9214 55%,#fff0 72%,#ffffffa0 83%,#fff0 89%,#4c5f7d85)}
+.lid{z-index:3;transform-origin:100% 15%;clip-path:polygon(0% 1.8%,5% 0%,10% 1.8%,15% 0%,20% 1.8%,25% 0%,30% 1.8%,35% 0%,40% 1.8%,45% 0%,50% 1.8%,55% 0%,60% 1.8%,65% 0%,70% 1.8%,75% 0%,80% 1.8%,85% 0%,90% 1.8%,95% 0%,100% 1.8%,100% 14.4%,95% 16%,90% 14.4%,85% 16%,80% 14.4%,75% 16%,70% 14.4%,65% 16%,60% 14.4%,55% 16%,50% 14.4%,45% 16%,40% 14.4%,35% 16%,30% 14.4%,25% 16%,20% 14.4%,15% 16%,10% 14.4%,5% 16%,0% 14.4%)}.body{clip-path:polygon(0% 14.4%,5% 16%,10% 14.4%,15% 16%,20% 14.4%,25% 16%,30% 14.4%,35% 16%,40% 14.4%,45% 16%,50% 14.4%,55% 16%,60% 14.4%,65% 16%,70% 14.4%,75% 16%,80% 14.4%,85% 16%,90% 14.4%,95% 16%,100% 14.4%,98% 50%,100% 86%,100% 98.2%,95% 100%,90% 98.2%,85% 100%,80% 98.2%,75% 100%,70% 98.2%,65% 100%,60% 98.2%,55% 100%,50% 98.2%,45% 100%,40% 98.2%,35% 100%,30% 98.2%,25% 100%,20% 98.2%,15% 100%,10% 98.2%,5% 100%,0% 98.2%,0% 86%,2% 50%)}
+.body:after{content:"";position:absolute;inset:-20% -60%;z-index:3;background:linear-gradient(105deg,#fff0 43%,#fff 50%,#fff0 57%);opacity:.8;animation:sheen 3.6s ease-in-out infinite}
+.cut{position:absolute;left:8px;right:8px;top:15.2%;z-index:4;border-top:2px dashed #7488a388}
+.face{position:absolute;inset:17% 10px 11%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.2}
+.face>img,.face>svg{width:166px;height:166px;object-fit:contain;filter:drop-shadow(0 6px 6px #355d9250)}
+.face b{font-size:34px;color:var(--navy);letter-spacing:.14em;text-shadow:0 1px 0 #fff,0 3px 5px #355d9240}
+.face small{font-size:11px;letter-spacing:.2em;color:#fff;background:linear-gradient(120deg,#355d92,#c18fa8);border-radius:99px;padding:2px 12px}
+.packlogo{position:absolute;right:13px;top:17%;width:38px;height:24px;object-fit:contain;z-index:3}
+.cover{position:absolute;inset:34px 0;width:100%;height:calc(100% - 68px);object-fit:cover;z-index:0}
+button.pack.tear{animation:shake .15s 2}.tear .cut{box-shadow:0 0 18px 8px var(--glow);animation:gone .2s .45s forwards}.tear .lid{animation:rip .55s .3s ease-in forwards}.tear .body{animation:burst .9s forwards}
+.stage3d.opening:before{animation:halo .9s ease-out forwards}
+@keyframes float{50%{translate:0 -9px}}@keyframes shake{25%{rotate:-6deg}75%{rotate:6deg}}
+@keyframes shadow{50%{transform:scale(.88);opacity:.7}}@keyframes foil{to{background-position:100% 0}}
+@keyframes sheen{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+@keyframes rip{35%{transform:translate(4px,-16px) rotate(9deg)}100%{transform:translate(100px,-100px) rotate(40deg);opacity:0}}
+@keyframes burst{100%{filter:drop-shadow(0 0 18px var(--glow)) brightness(1.15)}}
+@keyframes gone{to{opacity:0}}@keyframes halo{35%{opacity:.5;transform:scale(.9)}100%{opacity:1;transform:scale(1.35)}}
+/* ===== 稀有度光芒 ===== */
+.g-N{--glow:#aebccd}.g-R{--glow:#74dcc2}.g-SR{--glow:#b497f2}.g-SSR{--glow:#efc766}.g-UR{--glow:#ff6f9f}.g-LR{--glow:#ffe9ae}.g-XR{--glow:#aee6ff}
+.shine{position:relative;isolation:isolate;padding:18px 0}
+.shine:before{content:"";position:absolute;inset:-4% 0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--glow),#fff0);opacity:.85;animation:glowin .9s ease-out}
+.g-N.shine:before{opacity:.45}.g-R.shine:before{opacity:.65}
+.g-SR.shine:before{animation:glowin .9s ease-out,pulse 1.6s .9s ease-in-out infinite}
+.g-SSR.shine:after,.g-UR.shine:after,.g-LR.shine:after,.g-XR.shine:after{content:"";position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px;z-index:-1;pointer-events:none;border-radius:50%;background:repeating-conic-gradient(var(--glow) 0 7deg,#fff0 7deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 40%,#0000);mask:radial-gradient(closest-side,#000 40%,#0000);animation:spin 14s linear infinite}
+.g-LR.shine:after{background:repeating-conic-gradient(#f2cf73 0 5deg,#fff 5deg 11deg,#fff0 11deg 20deg)}
+.g-XR.shine:after{background:repeating-conic-gradient(#8fd8ff 0 4deg,#fff 4deg 8deg,#fff0 8deg 15deg)}
+.shine .card.full{position:relative;box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 6px #26426a30,0 0 0 3px var(--glow),0 0 26px 10px var(--glow),0 0 60px 18px var(--glow)}
+.g-N.shine .card.full{box-shadow:inset 0 0 0 1px #fff,0 0 14px 3px var(--glow)}.g-R.shine .card.full{box-shadow:inset 0 0 0 1px #fff,0 0 22px 7px var(--glow)}
+.shine~*{position:relative;z-index:1}
+.ten .card{filter:drop-shadow(0 0 6px var(--glow))}.ten .card.g-N{filter:drop-shadow(0 0 2px var(--glow))}
+@keyframes glowin{from{transform:scale(.3);opacity:0}}@keyframes pulse{50%{transform:scale(1.14);opacity:.55}}@keyframes spin{to{rotate:360deg}}
+/* ===== 收藏卡立體框 + Logo ===== */
+.card{background:radial-gradient(circle,#fffc 0 1px,#fff0 2px) 0 0/13px 13px,radial-gradient(circle,#fff9 0 1px,#fff0 1.6px) 5px 7px/19px 19px,var(--c);box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 2px #355d9230,inset 0 2px 5px #fff,inset 0 -3px 6px #26426a30,0 5px 11px #355d9235}
+.card.LR,.card.XR{background-size:13px 13px,19px 19px,260% 100%!important}
+.card .in{border:2px solid #fff;outline:1px solid #8f7a5c66;box-shadow:0 0 0 3px #ffffff70,inset 0 0 0 1px #d8c08a88}
+.card .art{box-shadow:inset 0 0 0 1px #26426a30}
+.card.full{padding:13px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:4px;height:18px;min-width:0}
+.foot .clogo{height:100%;width:auto;max-width:44%;object-fit:contain;object-position:left center;flex:0 1 auto}.foot .no{margin-left:auto;white-space:nowrap}
+.full .foot{height:28px}.ten .foot{height:11px}.ten .foot .clogo{max-width:100%}
+/* ===== 影片推薦 ===== */
+.vod{text-align:center}.vod button.play{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:12px;overflow:hidden;background:#355d92;margin:8px 0}
+.vod button.play img{width:100%;height:100%;object-fit:cover}.vod button.play span{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#000a;color:#fff;border-radius:99px;padding:8px 18px}
+.vod iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin:8px 0}
+/* ===== 手機版頂列與底部分頁 ===== */
+html,body{overflow-x:clip}
+header{flex-wrap:nowrap;gap:6px}header>*{min-width:0}
+header h1{flex:1 1 0;white-space:normal;font-size:clamp(13px,4.1vw,20px)}
+header .pill{flex:none;white-space:nowrap}
+#snd{flex:none;position:relative;width:40px;height:40px;padding:0;border-radius:50%;font-size:19px;line-height:1}
+#snd[data-off="1"]:after{content:"";position:absolute;left:7px;right:7px;top:50%;border-top:3px solid #d9577a;rotate:-45deg}
+nav{padding-left:8px;padding-right:8px;gap:4px}nav button{min-width:0;padding:9px 0;white-space:nowrap;font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 <div class="wrap">
 <header><img class="header-logo" id="siteLogo" src="./logo.png" alt="菓花 Logo" onerror="this.style.display='none'" onload="this.style.display='block'"><h1>菓花Kahana線上免費卡包</h1><span class="pill"><b id="pts">0</b> 點</span><button id="snd" data-act="sound"></button></header>
@@ -134,7 +198,12 @@ async function loadCardImages(){
     if(!card.img) card.img=await findCardImage(card.no);
   }));
   PACK_IMG=await findCardImage('pack');
+  COVER=await findCardImage('pack-full');
 }
+let COVER='';  // 有放 cards/pack-full.* 就整面鋪滿卡包
+// ===== 隨機影片：在 videos.txt 一行貼一個網址（後面可空一格接標題），或直接寫在這裡 =====
+let VIDEOS=[];
+const CHANNEL='https://www.youtube.com/@kahana_vt/streams';
 const SPECIAL=[['new','新卡確定',500],['sr','SR 以上確定',200],['ssr','SSR 以上確定',300]];
 // ===================================
 const order=Object.keys(RARITY),LADDER=[...order,'XR'];
@@ -158,7 +227,7 @@ const KEY='kahana-gacha-v1';
 const fresh=()=>({ver:2,pts:0,draws:0,own:{},lb:{},fav:{},got:{},mode:'full',sound:true});
 const num=v=>Number.isFinite(v)&&v>0?Math.floor(v):0;
 function clean(d){if(!d||typeof d.own!='object'||!d.own)throw 0;const s=fresh();s.pts=num(d.pts);s.draws=num(d.draws)||num(d.packs)*5;
- for(const c of CARDS){const raw=num(d.own[c.id]);if(!raw)continue;const oldLevel=Math.min(num(d.lb?.[c.id]),raw-1,maxLB(c));const n=d.ver===2?raw:Math.max(1,raw-oldLevel);s.own[c.id]=n;s.lb[c.id]=oldLevel;if(d.fav?.[c.id])s.fav[c.id]=1}
+ for(const c of CARDS){const raw=num(d.own[c.id]);if(!raw)continue;const oldLevel=Math.min(num(d.lb?.[c.id]),d.ver===2?maxLB(c):raw-1,maxLB(c));const n=d.ver===2?raw:Math.max(1,raw-oldLevel);s.own[c.id]=n;s.lb[c.id]=oldLevel;if(d.fav?.[c.id])s.fav[c.id]=1}
  for(const a of ACH)if(d.got?.[a[0]])s.got[a[0]]=1;if(['full','sr','skip'].includes(d.mode))s.mode=d.mode;s.sound=d.sound!==false;return s}
 const maxLB=c=>LADDER.length-1-LADDER.indexOf(c.r);
 const count=r=>CARDS.filter(c=>(!r||c.r===r)&&S.own[c.id]).length;
@@ -179,14 +248,15 @@ const ACH=[['第一抽','抽出第一張卡',()=>S.draws,1,10],['常客','合計
 ['全圖鑑 XR','將所有卡片都突破至 XR',()=>xrCount(),CARDS.length,3000],
 ['最愛清單','收藏 5 張卡',()=>Object.keys(S.fav).length,5,20]];
 let S=fresh();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('#pts').textContent=S.pts;$('#snd').textContent=S.sound?'音效開':'音效關'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('#pts').textContent=S.pts;const b=$('#snd');b.textContent='🔈';b.dataset.off=S.sound?'0':'1';b.setAttribute('aria-label',S.sound?'音效開啟中，按一下關閉':'音效已關閉，按一下開啟')};
 
 let ac;function beep(rank){if(!S.sound)return;try{ac=ac||new AudioContext();[523,659,784,1047,1319].slice(0,2+Math.min(3,rank)).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.08;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
 
 const frame=c=>LADDER[LADDER.indexOf(c.r)+(S.lb[c.id]||0)];
+const LOGO=`<img class="clogo" src="./logo.png" alt="" onerror="this.remove()">`;
 const art=c=>`<span class="art" style="--bg:${BG[c.r]}">${c.img?`<img src="${c.img}" alt="">`:svg(c.icon)}</span>`;
-const mini=(c,badge='',f=frame(c),i=0)=>`<button class="card ${f}" data-id="${c.id}" aria-label="${c.name} ${f}" style="animation-delay:${i*60}ms">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<span class="in"><span class="top"><span>${c.name}</span><span class="tag">${f}</span></span>${art(c)}<span class="no">No.${c.no}</span></span></button>`;
-const full=(c,badge='',f=frame(c))=>`<div class="card full ${f}">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<div class="in"><div class="top"><span>${c.name}</span><span class="tag">${f}</span></div>${art(c)}<div class="meta"><span>${c.kind}</span><span>@kahana_vt</span></div><p>${c.text}</p><div class="no">KAHANA ・ No.${c.no} / ${String(CARDS.length).padStart(3,'0')}</div></div></div>`;
+const mini=(c,badge='',f=frame(c),i=0)=>`<button class="card ${f} g-${f}" data-id="${c.id}" aria-label="${c.name} ${f}" style="animation-delay:${i*60}ms">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<span class="in"><span class="top"><span>${c.name}</span><span class="tag">${f}</span></span>${art(c)}<span class="foot">${LOGO}<span class="no">No.${c.no}</span></span></span></button>`;
+const full=(c,badge='',f=frame(c))=>`<div class="card full ${f}">${badge?`<span class="badge ${badge==='NEW'?'new':'owned'}">${badge}</span>`:''}<div class="in"><div class="top"><span>${c.name}</span><span class="tag">${f}</span></div>${art(c)}<div class="meta"><span>${c.kind}</span><span>@kahana_vt</span></div><p>${c.text}</p><div class="foot">${LOGO}<span class="no">KAHANA ・ No.${c.no} / ${String(CARDS.length).padStart(3,'0')}</span></div></div></div>`;
 const share=c=>`<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`我在菓花卡包抽到【${frame(c)}】${c.name}！ #菓花卡包`)}">分享到 X</a>`;
 
 const pick=l=>l[Math.floor(Math.random()*l.length)];
@@ -203,19 +273,28 @@ function draw(type){if(busy)return;const sp=SPECIAL.find(s=>s[0]===type);
  save();const top=Math.max(...got.map(g=>order.indexOf(g.c.r)));
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,play=!still&&(S.mode==='full'||(S.mode==='sr'&&top>=2));
  const done=()=>{busy=false;result=got;tab='抽卡';render();scrollTo(0,0);beep(top)};
- if(!play)return done();busy=true;result=null;tab='抽卡';render();scrollTo(0,0);$('.pack').classList.add('tear');setTimeout(done,750)}
+ vid=null;if(!play)return done();busy=true;result=null;tab='抽卡';render();scrollTo(0,0);
+ const best_=got.map(g=>LADDER.indexOf(frame(g.c))).reduce((a,b)=>Math.max(a,b),0);
+ $('.stage3d').classList.add('opening','g-'+LADDER[best_]);$('.pack').classList.add('tear');setTimeout(done,950)}
 
-function list(){const l=CARDS.filter(c=>(filter==='全部'||c.r===filter)&&(!q||c.name.includes(q)||c.no.includes(q))&&(state==='all'||(state==='own'&&S.own[c.id])||(state==='miss'&&!S.own[c.id])||(state==='dup'&&S.own[c.id]-1-(S.lb[c.id]||0)>0)||(state==='fav'&&S.fav[c.id])));
+const ytId=u=>(u.match(/(?:youtu\.be\/|v=|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];
+let vid=null;
+const parseVideos=l=>l.map(x=>{const [u,...t]=x.trim().split(/\s+/);const id=ytId(u||'');return id&&{id,title:t.join(' ').replace(/[<>&"]/g,'')}}).filter(Boolean);
+async function loadVideos(){let l=parseVideos(VIDEOS);try{const r=await fetch('./videos.txt',{cache:'no-store'});if(r.ok)l=l.concat(parseVideos((await r.text()).split('\n')))}catch(e){}VIDEOS=l;const box=$('.vod');if(box)box.outerHTML=vodBox()}
+function vodBox(){const l=VIDEOS.filter(v=>v.id);if(l.length&&!l.includes(vid))vid=pick(l);
+ return `<div class="panel vod"><b>菓花的隨機影片</b>${l.length?`<button class="play" data-play="${vid.id}" aria-label="播放影片"><img src="https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg" alt=""><span>▶ 播放</span></button><div>${vid.title}</div><a href="https://www.youtube.com/watch?v=${vid.id}" target="_blank" rel="noopener">在 YouTube 開啟</a>`:`<p><a class="btn" href="${CHANNEL}" target="_blank" rel="noopener">到菓花的頻道看直播存檔</a></p>`}</div>`}
+const wall=()=>{const t=c=>`<div class="thumb ${c.r}"><span>${c.img?`<img src="${c.img}" alt="">`:svg(c.icon)}</span></div>`;return `<div class="wall" aria-hidden="true">${[0,1,2].map(i=>{const l=CARDS.filter((_,k)=>k%3===i).map(t).join('');return `<div class="lane">${l}${l}</div>`}).join('')}</div>`};
+function list(){const l=CARDS.filter(c=>(filter==='全部'||c.r===filter)&&(!q||c.name.includes(q)||c.no.includes(q))&&(state==='all'||(state==='own'&&S.own[c.id])||(state==='miss'&&!S.own[c.id])||(state==='dup'&&S.own[c.id]>1&&(S.lb[c.id]||0)<maxLB(c))||(state==='fav'&&S.fav[c.id])));
  return l.length?l.map(c=>S.own[c.id]?mini(c,S.own[c.id]>1?'×'+S.own[c.id]:''):`<div class="miss">？<small>${c.r} No.${c.no}</small></div>`).join(''):'<p>這個條件下沒有卡片。</p>'}
 const bar=(v,m)=>`<progress value="${v}" max="${m}"></progress>`;
 const PAGES={
 '抽卡'(){if(result){const one=result.length===1,h=result[0];
-  return `<div class="center">${one?`<div style="margin-top:14px">${full(h.c,h.isNew?'NEW':'')}</div><div class="row" style="margin-top:12px"><button data-id="${h.c.id}">詳細資料</button>${share(h.c)}</div>`:`<h2>10 連結果</h2><div>新卡 ${result.filter(g=>g.isNew).length} 張</div><div class="ten">${result.map((g,i)=>mini(g.c,g.isNew?'NEW':'',frame(g.c),i)).join('')}</div><div>點卡片看詳細資料</div>`}
-  <button class="main big" data-draw="${last}" ${can(last)?'':'disabled'}>再抽一次</button><button class="big" data-act="back">回卡包</button></div>`}
- return `<div class="center"><h2>撕開卡包，收集菓花</h2><button class="pack" data-draw="1" aria-label="撕開卡包">${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b><small>VOL.01 ・ ${CARDS.length} 種</small></button>
+  return `<div class="center">${one?`<div class="shine g-${frame(h.c)}">${full(h.c,h.isNew?'NEW':'')}</div><div class="row" style="margin-top:12px"><button data-id="${h.c.id}">詳細資料</button>${share(h.c)}</div>`:`<h2>10 連結果</h2><div>新卡 ${result.filter(g=>g.isNew).length} 張</div><div class="ten">${result.map((g,i)=>mini(g.c,g.isNew?'NEW':'',frame(g.c),i)).join('')}</div><div>點卡片看詳細資料</div>`}
+  <button class="main big" data-draw="${last}" ${can(last)?'':'disabled'}>再抽一次</button><button class="big" data-act="back">回卡包</button>${vodBox()}</div>`}
+ return `<div class="center"><h2>撕開卡包，收集菓花</h2><div class="hero">${wall()}<div class="stage3d"><button class="pack" data-draw="1" aria-label="撕開卡包"><span class="layer body">${COVER?`<img class="cover" src="${COVER}" alt="">`:''}</span><span class="layer lid"></span><span class="cut"></span><span class="face">${COVER?'':`${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b>`}<small>VOL.01 ・ ${CARDS.length} 種</small></span>${LOGO.replace('clogo','packlogo')}</button></div></div>
  <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}<div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
- <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>`},
+ <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>${vodBox()}`},
 '分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" value="0" data-batch-id="${c.id}"></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
  <div class="tools"><select id="state" aria-label="狀態">${[['all','全部狀態'],['own','已收集'],['miss','未收集'],['dup','可突破'],['fav','我的收藏']].map(([k,n])=>`<option value="${k}" ${state===k?'selected':''}>${n}</option>`).join('')}</select><input id="q" placeholder="搜尋卡名或編號" aria-label="搜尋" value="${q.replace(/[&"<]/g,'')}"></div><div class="grid" id="grid">${list()}</div>`},
@@ -238,21 +317,28 @@ async function cardImage(id){const c=CARDS.find(c=>c.id===id),box=$('#shot');try
  x.fillStyle=col;x.fillRect(0,0,600,840);x.fillStyle='#fffaf7';x.fillRect(20,20,560,800);x.fillStyle=BG[c.r];x.fillRect(40,110,520,520);
  const im=await load(c.img||'data:image/svg+xml,'+encodeURIComponent(svg(c.icon,'xmlns="http://www.w3.org/2000/svg" width="400" height="400"')));
  if(c.img){const m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,40,110,520,520)}else x.drawImage(im,100,170,400,400);
- x.fillStyle='#26426a';x.font='bold 40px Huninn,sans-serif';x.fillText(c.name,40,80);x.textAlign='right';x.fillText(original?c.r:frame(c),560,80);x.textAlign='left';x.font='28px Huninn,sans-serif';x.fillText(c.text,40,690);x.font='22px Huninn,sans-serif';x.fillText('KAHANA ・ No.'+c.no+' ・ @kahana_vt',40,790);
+ x.fillStyle='#26426a';x.font='bold 40px Huninn,sans-serif';x.fillText(c.name,40,80);x.textAlign='right';x.fillText(original?c.r:frame(c),560,80);x.textAlign='left';x.font='28px Huninn,sans-serif';x.fillText(c.text,40,690);x.font='22px Huninn,sans-serif';x.textAlign='right';x.fillText('KAHANA ・ No.'+c.no+' ・ @kahana_vt',560,790);x.textAlign='left';try{const lg=await load('./logo.png'),k=Math.min(120/lg.width,60/lg.height);x.drawImage(lg,40,805-lg.height*k,lg.width*k,lg.height*k)}catch(e){}
  box.innerHTML=`<img class="out" alt="${c.name} 卡圖" src="${cv.toDataURL()}">長按圖片（電腦按右鍵）即可儲存`}catch(e){box.textContent='卡圖產生失敗，請改用手機截圖'}}
 
 // 卡片傾斜時的亮面反光（滑鼠、觸控板與支援 Pointer Events 的觸控螢幕）
-function tiltCard(e){const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();if(!r.width||!r.height)return;const px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));c.style.setProperty('--tilt-x',`${(px-.5)*12}deg`);c.style.setProperty('--tilt-y',`${(.5-py)*12}deg`);c.style.setProperty('--shine-x',`${px*100}%`);c.style.setProperty('--shine-y',`${py*100}%`);c.classList.add('is-tilting')}
-function resetTilt(e){const c=e.target.closest('.card');if(!c)return;c.style.setProperty('--tilt-x','0deg');c.style.setProperty('--tilt-y','0deg');c.classList.remove('is-tilting')}
+function tiltCard(e){const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect();if(!r.width||!r.height)return;const px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));c.style.setProperty('--tilt-x',`${(px-.5)*12}deg`);c.style.setProperty('--tilt-y',`${(.5-py)*12}deg`);c.style.setProperty('--shine-x',`${px*100}%`);c.style.setProperty('--shine-y',`${py*100}%`);c.classList.add('is-tilting')}
+function resetTilt(e){const c=e.target.closest?.('.card');if(!c)return;c.style.setProperty('--tilt-x','0deg');c.style.setProperty('--tilt-y','0deg');c.classList.remove('is-tilting')}
 document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.buttons)return;tiltCard(e)});
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tiltCard(e)});
 document.addEventListener('pointerleave',resetTilt,true);
 document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')resetTilt(e)});
 document.addEventListener('pointercancel',resetTilt);
 
+const tilt=e=>{const p=e.target.closest?.('button.pack');if(!p||busy)return;const r=p.parentNode.getBoundingClientRect();p.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*36+'deg');p.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*22+'deg')};
+const level=()=>{const p=$('button.pack');p?.style.removeProperty('--rx');p?.style.removeProperty('--ry')};
+document.addEventListener('pointermove',tilt);document.addEventListener('pointerdown',tilt);document.addEventListener('pointerup',level);document.addEventListener('pointercancel',level);
+document.addEventListener('pointerout',e=>{if(e.target.closest?.('button.pack')&&!e.relatedTarget?.closest?.('button.pack'))level()});
+
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;result=null;render();scrollTo(0,0)}
  else if(d.draw)draw(d.draw)
+
+ else if(d.play){b.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d.play}?autoplay=1" title="菓花影片" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`}
  else if(d.mode){S.mode=d.mode;render()}
  else if(d.filter){filter=d.filter;render()}
  else if(d.claim){const a=ACH.find(a=>a[0]===d.claim);if(!S.got[a[0]]&&a[2]()>=a[3]){S.got[a[0]]=1;S.pts+=a[4];beep(1);render()}}
@@ -269,7 +355,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.act==='export'){const t=$('#io'),m=$('#msg');t.value=JSON.stringify(S);const sel=()=>{t.select();m.textContent='請手動複製上面的文字'};try{navigator.clipboard.writeText(t.value).then(()=>m.textContent='已複製存檔',sel)}catch(x){sel()}}
  else if(d.act==='import'){const m=$('#msg');try{S=clean(JSON.parse($('#io').value));save();m.textContent='匯入完成'}catch(x){m.textContent='讀不懂這段存檔，請確認有完整貼上'}}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim();$('#grid').innerHTML=list()}else if(e.target.id==='state'){state=e.target.value;$('#grid').innerHTML=list()}});
-loadCardImages().then(render);
+render();
+loadCardImages().then(()=>{if(!busy&&!dlg.open&&(tab==='抽卡'&&!result||tab==='圖鑑'))render()});
+loadVideos();
 </script>
 </body>
 </html>
