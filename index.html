@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff3ef">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>菓花卡包</title>
+<title>菓花Kahana線上免費卡包</title>
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="shortcut icon" type="image/png" href="./favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
@@ -18,31 +18,34 @@
 *{box-sizing:border-box}
 body{background:linear-gradient(170deg,#fff3ef,var(--cream) 50%,#e3f1ee) fixed var(--cream);color:var(--ink);font-family:Huninn,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.6}
 .wrap{max-width:640px;margin:auto;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:9px;padding-block:10px;background:#fff3ef}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:9px;padding-block:10px;background:linear-gradient(100deg,#fff3eff5,#f8efeff5 55%,#eef5f2f5);backdrop-filter:blur(12px)}
 .header-logo{width:38px;height:38px;flex:0 0 38px;object-fit:contain;border-radius:10px;display:none}
-h1{margin:0 auto 0 0;font-size:21px;color:var(--navy);line-height:1.2}h2{font-size:22px;color:var(--navy);margin:14px 0 8px;text-wrap:balance}
-button,select,input{font:inherit;color:var(--ink);background:var(--paper);border:2px solid #355d9233;border-radius:99px;padding:7px 14px}
-button{cursor:pointer}button.main{background:var(--navy);border-color:var(--navy);color:var(--paper)}
-button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+h1{margin:0 auto 0 0;font-size:clamp(15px,4.2vw,20px);color:var(--navy);line-height:1.2;letter-spacing:.035em;text-shadow:0 1px 0 #fff;white-space:nowrap}h2{font-size:22px;color:var(--navy);margin:14px 0 8px;text-wrap:balance}
+button,select,input{font:inherit;color:var(--ink);background:linear-gradient(145deg,#fffefd,#f5eeec);border:1px solid #d9c4c7;border-radius:999px;padding:8px 15px;box-shadow:0 2px 5px #6d547012,inset 0 1px 0 #fff;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button{cursor:pointer}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 13px #6d547022,inset 0 1px 0 #fff;filter:saturate(1.08)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.main{background:linear-gradient(118deg,#294b79 0%,#547eaa 28%,#9a83aa 62%,#d18fa4 100%);border:1px solid #fff9;color:#fff;text-shadow:0 1px 2px #233b5c66;box-shadow:0 6px 16px #355d9230,inset 0 1px 0 #ffffffaa,inset 0 -2px 0 #243d5c20}
+button[aria-pressed=true]{background:linear-gradient(125deg,#355d92 0%,#718caf 52%,#c18fa8 100%);color:#fff;border-color:#fff8;box-shadow:0 4px 12px #355d9230,inset 0 1px 0 #ffffff88}
 button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-.pill{background:var(--paper);border-radius:99px;padding:5px 12px;font-variant-numeric:tabular-nums}
-nav{position:fixed;z-index:5;inset:auto 0 0;display:flex;justify-content:center;gap:6px;background:var(--paper);box-shadow:0 -2px 12px #355d9222;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+.pill{background:linear-gradient(120deg,#fff,#f7e9e8 55%,#e5f1ef);border:1px solid #fff;border-radius:99px;padding:5px 12px;font-variant-numeric:tabular-nums;box-shadow:0 3px 10px #355d9214}
+nav{position:fixed;z-index:5;inset:auto 0 0;display:flex;justify-content:center;gap:6px;background:linear-gradient(100deg,#fffaf8f5,#f4eeeff5 55%,#edf5f2f5);box-shadow:0 -3px 16px #355d9218;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;max-width:180px;border-color:transparent}
 .center{text-align:center}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two button{border-radius:14px;line-height:1.35}
 .big{width:100%;margin-top:12px;padding:13px;font-size:18px}
-.pack{width:200px;height:290px;margin:14px auto 0;border:1px solid #ffffffc9;border-radius:12px;padding:0;position:relative;overflow:hidden;background:linear-gradient(105deg,#7894b8 0%,#d8aeb6 3%,var(--pink) 9%,#fff4df 28%,var(--mint) 48%,var(--sky) 68%,#d9c6ee 88%,#8ba4c5 100%);background-size:260% 100%;box-shadow:inset 0 1px 3px #ffffffa8,0 10px 22px #355d9220,0 3px 7px #355d9214;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(0);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;animation:float 4.8s ease-in-out infinite,holo 6s linear infinite}
+.pack{width:200px;height:290px;margin:14px auto 0;border:1px solid #ffffffdd;border-radius:14px;padding:0;position:relative;overflow:hidden;background:linear-gradient(118deg,#d9e6e2 0%,#f8e3df 22%,#f7eee0 42%,#d7e9e5 65%,#d8d5e9 84%,#f5dfe2 100%);background-size:260% 100%;box-shadow:inset 0 1px 4px #ffffffcc,0 12px 22px #355d9214,0 3px 8px #8c6c8010;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(0);transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;animation:float 4.8s ease-in-out infinite,holo 6s linear infinite}
 .pack:before,.pack:after{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(90deg,#fff9 0 4px,#fff2 4px 8px)}.pack:before{top:0}.pack:after{bottom:0}
-.pack:hover,.pack:focus-visible{animation-play-state:paused;transform:translateY(-3px);box-shadow:inset 0 1px 3px #ffffffb8,0 13px 25px #355d9226,0 4px 9px #355d9218}.pack:active{transform:translateY(1px);box-shadow:inset 0 1px 5px #355d9218,0 5px 12px #355d9218}.pack svg,.pack img{width:130px;height:130px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 4px #355d9233)}.pack b,.pack small{position:relative;z-index:1;text-shadow:0 1px 0 #fff9}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
-.pack.tear{animation:shake .25s 3}
+.pack:hover,.pack:focus-visible{animation-play-state:paused;transform:translateY(-3px);box-shadow:inset 0 1px 4px #ffffffdd,0 14px 25px #355d921c,0 4px 9px #8c6c8014}.pack:active{transform:translateY(1px);box-shadow:inset 0 1px 5px #355d9218,0 5px 12px #355d9218}.pack svg,.pack img{width:130px;height:130px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 4px #355d9233)}.pack b,.pack small{position:relative;z-index:1;text-shadow:0 1px 0 #fff9}.pack b{font-size:30px;color:var(--navy);letter-spacing:.12em}.pack small{letter-spacing:.2em}
+.pack:after{box-shadow:0 -1px 0 #ffffffaa}.pack:focus-visible{outline:3px solid #d99bb0;outline-offset:4px}.pack.tear{animation:shake .25s 3}
 @keyframes float{50%{transform:translateY(-8px)}}@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes holo{to{background-position:260% 0}}@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
 .N{--c:#c9d3df}.R{--c:var(--sky)}.SR{--c:#b99be0}
-.SSR{--c:linear-gradient(135deg,#e8b84a,#fff3c4,#d39d2e)}
-.UR{--c:repeating-linear-gradient(115deg,#d9577a 0 10px,#f08aa4 10px 14px)}
-.LR,.XR{--c:linear-gradient(120deg,#ffb6b9,#ffe9a8,#bbded6,#8ac6d1,#d6bdf0,#ffb6b9)}
-.LR,.XR{background-size:260% 100%!important}.card.LR,.card.XR{animation:holo 4s linear infinite}.XR.card{box-shadow:0 0 0 3px var(--navy),0 0 18px #ff8fb0}
-.card{position:relative;display:block;width:100%;min-width:0;border:0;border-radius:12px;padding:6px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4;transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-style:preserve-3d;transition:transform .18s ease,filter .18s ease;isolation:isolate;overflow:visible}
+.SSR{--c:linear-gradient(135deg,#b88a35 0%,#fff0b8 22%,#e3bd67 48%,#fff8dc 70%,#b88a35 100%)}
+.UR{--c:linear-gradient(135deg,#a63f63 0%,#f7b2c4 24%,#fff0e8 42%,#d9577a 65%,#f4c4d0 82%,#a63f63 100%)}
+.LR,.XR{--c:linear-gradient(118deg,#c58c9b 0%,#fff0d8 16%,#e7c5d7 30%,#d7ece8 46%,#b8d6e8 61%,#e7d8f3 77%,#fff0d8 90%,#c58c9b 100%)}
+.LR,.XR{background-size:260% 100%!important}.card.LR,.card.XR{animation:holo 4s linear infinite}.XR.card{box-shadow:0 0 0 2px #fff4,0 0 0 4px #9c789f,0 0 20px #ff8fb080, inset 0 0 0 1px #fff}
+.card{position:relative;display:block;width:100%;min-width:0;border:1px solid #ffffffd9;border-radius:12px;padding:6px;background:var(--c);color:var(--ink);text-align:left;line-height:1.4;transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transform-style:preserve-3d;transition:transform .18s ease,filter .18s ease;isolation:isolate;overflow:visible}
 /* 全息亮膜：彩色折射、白色高光；滑鼠與觸控時依指標位置移動 */
 .card{touch-action:pan-y;will-change:transform}
 .card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:.2;background:linear-gradient(112deg,transparent 12%,#fff8 27%,#ff9fc955 36%,#fff4 43%,#8ac6d177 51%,#d9b9ff66 59%,transparent 73%);background-size:220% 100%;mix-blend-mode:screen}
@@ -53,7 +56,7 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .card.XR::before,.card.LR::before{opacity:.42}
 .card.XR::after,.card.LR::after{opacity:.58}
 .card.XR.is-tilting::before,.card.LR.is-tilting::before,.card.XR.is-tilting::after,.card.LR.is-tilting::after{opacity:1}
-.card .in{position:relative;z-index:1;display:flex;flex-direction:column;background:var(--paper);border-radius:8px;padding:5px;gap:4px}
+.card .in{position:relative;z-index:1;display:flex;flex-direction:column;background:linear-gradient(150deg,#fffefa 0%,#fff9f5 58%,#edf5f2 100%);border:1px solid #ffffffd9;border-radius:8px;padding:5px;gap:4px;box-shadow:inset 0 1px 0 #fff}
 .card .top{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}
 .card .top span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tag{display:inline-block;background:var(--c);border-radius:5px;padding:0 5px;font-size:11px;font-weight:bold}
@@ -74,7 +77,15 @@ nav button{flex:1;max-width:180px;border-color:transparent}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.chips button{white-space:nowrap}
 .tools{display:flex;gap:8px;margin-top:6px}.tools input{flex:1;min-width:0}
 progress{width:100%;height:9px;accent-color:var(--rose)}
-.panel{background:var(--paper);border-radius:14px;padding:12px 14px;margin-top:10px}
+.panel{background:linear-gradient(145deg,#fffefd 0%,#fff8f5 58%,#f1f7f4 100%);border:1px solid #fff;border-radius:16px;padding:13px 15px;margin-top:10px;box-shadow:0 5px 18px #6d54700d,inset 0 1px 0 #fff}
+.batch-list{display:grid;gap:10px;margin:12px 0}
+.batch-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border:1px solid #355d9222;border-radius:12px;background:#fff}
+.batch-card .card{max-width:92px}
+.batch-info{min-width:0;display:grid;gap:3px}
+.batch-info small{font-size:12px;opacity:.78}
+.batch-info label{display:flex;align-items:center;gap:8px;font-size:13px}
+.batch-qty{width:78px;padding:5px 8px;border-radius:9px}
+
 .ach{display:flex;justify-content:space-between;gap:10px}.ach>div{flex:1;min-width:0}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:4px;border-bottom:1px solid var(--cream)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.stats div{background:#355d9210;border-radius:10px;padding:5px;font-size:12px}.stats b{display:block;font-size:17px}
@@ -87,7 +98,7 @@ footer{margin-top:28px;text-align:center;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <div class="wrap">
-<header><img class="header-logo" id="siteLogo" src="./logo.png" alt="菓花 Logo" onerror="this.style.display='none'" onload="this.style.display='block'"><h1>菓花卡包</h1><span class="pill"><b id="pts">0</b> 點</span><button id="snd" data-act="sound"></button></header>
+<header><img class="header-logo" id="siteLogo" src="./logo.png" alt="菓花 Logo" onerror="this.style.display='none'" onload="this.style.display='block'"><h1>菓花Kahana線上免費卡包</h1><span class="pill"><b id="pts">0</b> 點</span><button id="snd" data-act="sound"></button></header>
 <main id="view"></main>
 <footer><a href="https://www.youtube.com/@kahana_vt" target="_blank" rel="noopener">YouTube</a> ・ <a href="https://www.twitch.tv/kahana1009" target="_blank" rel="noopener">Twitch</a> ・ <a href="https://discord.gg/XpySCBQgEJ" target="_blank" rel="noopener">Discord</a> ・ <a href="https://potofu.me/kahana" target="_blank" rel="noopener">所有連結</a>
 <p>免費遊玩，不需登入。紀錄只存在你自己的瀏覽器。<br>目前卡面為示意圖。</p></footer>
@@ -153,10 +164,20 @@ const maxLB=c=>LADDER.length-1-LADDER.indexOf(c.r);
 const count=r=>CARDS.filter(c=>(!r||c.r===r)&&S.own[c.id]).length;
 const total=r=>CARDS.filter(c=>!r||c.r===r).length;
 const best=()=>Math.max(0,...CARDS.map(c=>S.lb[c.id]?LADDER.indexOf(c.r)+S.lb[c.id]:0));
+const xrCount=()=>CARDS.filter(c=>(S.lb[c.id]||0)>=maxLB(c)).length;
+const xrRarityCount=()=>order.filter(r=>CARDS.some(c=>c.r===r&&(S.lb[c.id]||0)>=maxLB(c))).length;
 // [名稱, 說明, 目前值, 目標, 獎勵點數]
 const ACH=[['第一抽','抽出第一張卡',()=>S.draws,1,10],['常客','合計抽 50 張',()=>S.draws,50,30],['花園熟客','合計抽 300 張',()=>S.draws,300,100],['菓花中毒','合計抽 1000 張',()=>S.draws,1000,300],
 ['金光閃閃','持有 1 張 SSR',()=>count('SSR'),1,30],['紅色衝擊','持有 1 張 UR',()=>count('UR'),1,60],['傳說降臨','持有 1 張 LR',()=>count('LR'),1,150],
-['收藏家','收集 12 種卡',()=>count(),12,50],['全圖鑑','收集全部卡片',()=>count(),CARDS.length,500],['極限突破','讓任一卡框升到 XR',()=>best()>=6?1:0,1,200],['最愛清單','收藏 5 張卡',()=>Object.keys(S.fav).length,5,20]];
+['收藏家','收集 12 種卡',()=>count(),12,50],['全圖鑑','收集全部卡片',()=>count(),CARDS.length,500],['極限突破','讓任一卡框升到 XR',()=>CARDS.some(c=>(S.lb[c.id]||0)>=maxLB(c))?1:0,1,200],
+['XR 初體驗','首次將任一卡片突破至 XR',()=>xrCount(),1,200],
+['XR 收藏家','累積 3 張 XR 卡',()=>xrCount(),3,300],
+['XR 小隊','累積 5 張 XR 卡',()=>xrCount(),5,500],
+['XR 展示櫃','累積 10 張 XR 卡',()=>xrCount(),10,800],
+['XR 典藏室','累積 15 張 XR 卡',()=>xrCount(),15,1200],
+['全稀有度 XR','至少將 N／R／SR／SSR／UR／LR 各 1 張突破至 XR',()=>xrRarityCount(),order.length,1000],
+['全圖鑑 XR','將所有卡片都突破至 XR',()=>xrCount(),CARDS.length,3000],
+['最愛清單','收藏 5 張卡',()=>Object.keys(S.fav).length,5,20]];
 let S=fresh();try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}$('#pts').textContent=S.pts;$('#snd').textContent=S.sound?'音效開':'音效關'};
 
@@ -195,7 +216,7 @@ const PAGES={
  <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}<div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
  <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>`},
-'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>0);return `<h2>卡片分解</h2><div class="panel"><b>分解規則</b><p>每次分解 1 張，依稀有度獲得點數。最後 1 張不可分解；限界突破也會實際扣除 1 張持有卡。</p><p>目前點數：<b>${S.pts}</b></p></div>${owned.length?`<div class="grid">${owned.map(c=>`<div>${mini(c,`×${S.own[c.id]}`)}<div class="center"><small>分解 +${RARITY[c.r].pt} 點</small><br><button data-id="${c.id}">查看／分解</button></div></div>`).join('')}</div>`:'<p>目前還沒有持有的卡片。</p>'}`},
+'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" value="0" data-batch-id="${c.id}"></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
  <div class="tools"><select id="state" aria-label="狀態">${[['all','全部狀態'],['own','已收集'],['miss','未收集'],['dup','可突破'],['fav','我的收藏']].map(([k,n])=>`<option value="${k}" ${state===k?'selected':''}>${n}</option>`).join('')}</select><input id="q" placeholder="搜尋卡名或編號" aria-label="搜尋" value="${q.replace(/[&"<]/g,'')}"></div><div class="grid" id="grid">${list()}</div>`},
 '成就'(){const n=ACH.filter(a=>S.got[a[0]]).length;return `<h2>成就 ${n} / ${ACH.length}</h2>${bar(n,ACH.length)}${ACH.map(([name,d,v,m,p])=>{const done=S.got[name],ready=!done&&v()>=m;return `<div class="panel ach"><div><b>${done?'✓ ':''}${name}</b><br>${d}${done?'':`<br>${bar(Math.min(v(),m),m)}<small>${Math.min(v(),m)} / ${m}</small>`}</div><div class="center">+${p} 點<br>${ready?`<button class="main" data-claim="${name}">領取</button>`:done?'<small>已領取</small>':''}</div></div>`}).join('')}`},
@@ -241,6 +262,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.dismantle){const c=CARDS.find(c=>c.id===d.dismantle);if(c&&(S.own[c.id]||0)>1&&confirm(`確定分解「${c.name}」1 張？將獲得 ${RARITY[c.r].pt} 點。`)){S.own[c.id]--;S.pts+=RARITY[c.r].pt;save();render();detail(c.id)}}
  else if(d.fav){S.fav[d.fav]?delete S.fav[d.fav]:S.fav[d.fav]=1;render();detail(d.fav)}
  else if(d.img)cardImage(d.img)
+ else if(d.act==='batch-dismantle'){const fields=[...document.querySelectorAll('.batch-qty')];let chosen=[],points=0,total=0;for(const input of fields){const id=input.dataset.batchId,c=CARDS.find(x=>x.id===id),max=Math.max(0,(S.own[id]||0)-1),qty=Math.floor(Number(input.value)||0);if(!c||qty<0||qty>max){alert('分解數量超出可分解範圍，請重新確認。');return}if(qty){chosen.push({c,qty});points+=qty*RARITY[c.r].pt;total+=qty}}if(!total){alert('請先輸入要分解的數量。');return}const summary=chosen.map(x=>`${x.c.name} ×${x.qty}`).join('、');if(confirm(`確定批次分解 ${total} 張卡片？\n${summary}\n將獲得 ${points} 點。\n每種卡片至少保留 1 張。`)){for(const x of chosen)S.own[x.c.id]-=x.qty;S.pts+=points;save();render()}}
  else if(d.act==='close')dlg.close();
  else if(d.act==='back'){result=null;render()}
  else if(d.act==='sound'){S.sound=!S.sound;save()}
