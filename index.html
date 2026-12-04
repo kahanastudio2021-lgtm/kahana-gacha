@@ -231,7 +231,7 @@ const PAGES={
  return `<div class="center"><h2>撕開卡包，收集菓花</h2><button class="pack" data-draw="1" aria-label="撕開卡包">${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b><small>VOL.01 ・ ${CARDS.length} 種</small></button>
  <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}
- <section class="vod-panel"><h3>✦ 菓花的直播選播 ✦</h3><div class="vod-frame"><iframe id="randomVod" src="https://www.youtube-nocookie.com/embed/utS9n6McP_I?rel=0" title="菓花直播 VOD" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="vod-meta"><span>《捉刀》#1 捕快？</span><a href="https://www.youtube.com/watch?v=utS9n6McP_I" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a></div><small>精選菓花實況 VOD；目前先放入已查證的影片，之後可擴充隨機片單。</small></section>
+ <section class="vod-panel"><h3>✦ 菓花的直播選播 ✦</h3><div class="vod-frame"><div id="randomVodPlayer"></div></div><div class="vod-meta"><span id="vodStatus">正在載入菓花的公開影片清單…</span><a id="vodOpen" href="https://www.youtube.com/@kahana_VT/videos" target="_blank" rel="noopener">瀏覽全部 VOD ↗</a></div><div class="vod-actions"><button type="button" id="nextVod">↻ 換一部</button></div><small>每次開啟頁面會隨機挑選一部公開影片；也可以按「換一部」重新抽選。影片播放清單由 YouTube 頻道提供。</small></section>
  <div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
  <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>`},
 '分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <span class="qty-control"><button type="button" data-qty="-1" data-target="${c.id}" aria-label="減少數量">−</button><input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" step="1" value="0" data-batch-id="${c.id}"><button type="button" data-qty="1" data-target="${c.id}" aria-label="增加數量">＋</button></span></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
@@ -542,6 +542,92 @@ header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  document.addEventListener('click',e=>{
   if(suppressPackClick&&e.target.closest('.pack[data-draw]')){e.preventDefault();e.stopImmediatePropagation();suppressPackClick=false}
  },true);
+})();
+</script>
+
+
+<style id="kahana-random-vod-style">
+#randomVodPlayer{position:absolute;inset:0;width:100%;height:100%}
+#randomVodPlayer iframe{width:100%;height:100%;border:0}
+.vod-actions{display:flex;justify-content:center;margin-top:10px}
+#nextVod{min-width:132px;border-radius:999px;padding:7px 20px;background:linear-gradient(120deg,#355d92,#8aa9b9 55%,#d7aab5);color:#fff;border:1px solid #fff;box-shadow:0 5px 13px #355d9228}
+#nextVod:disabled{opacity:.55}
+</style>
+
+
+<script id="kahana-random-vod-engine">
+(()=>{
+ const CHANNEL_UPLOADS='UU2tsAkMkZHYud8fmLzT240Q';
+ let player=null,playerElement=null,ready=false,loadingApi=false;
+ const status=()=>document.getElementById('vodStatus');
+ const button=()=>document.getElementById('nextVod');
+ function setStatus(t){const el=status();if(el)el.textContent=t}
+ function pickRandom(){
+  if(!player||!ready)return;
+  try{
+   const list=player.getPlaylist()||[];
+   if(!list.length){setStatus('目前無法讀取影片清單，請到 YouTube 頻道觀看。');return}
+   const current=player.getPlaylistIndex();
+   let index=Math.floor(Math.random()*list.length);
+   if(list.length>1&&index===current)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
+   player.playVideoAt(index);
+   setStatus('已隨機挑選一部菓花公開影片');
+   const b=button();if(b)b.disabled=false;
+  }catch(e){setStatus('影片清單暫時無法載入，請稍後再試。')}
+ }
+ window.kahanaNextVod=pickRandom;
+ function createPlayer(){
+  const el=document.getElementById('randomVodPlayer');
+  if(!el||!window.YT||!YT.Player)return;
+  if(player&&playerElement===el)return;
+  if(player){try{player.destroy()}catch(e){}player=null}
+  playerElement=el;ready=false;
+  const b=button();if(b)b.disabled=true;
+  player=new YT.Player(el,{
+   host:'https://www.youtube-nocookie.com',
+   width:'100%',height:'100%',
+   playerVars:{listType:'playlist',list:CHANNEL_UPLOADS,rel:0,playsinline:1,origin:location.origin},
+   events:{
+    onReady:(event)=>{
+     ready=true;
+     try{
+      event.target.setShuffle(true);
+      event.target.setLoop(true);
+      const list=event.target.getPlaylist()||[];
+      if(list.length){
+       let index=Math.floor(Math.random()*list.length);
+       event.target.playVideoAt(index);
+       setStatus('已隨機挑選一部菓花公開影片');
+       const b=button();if(b)b.disabled=false;
+      }else{
+       setStatus('正在取得頻道影片清單…');
+       setTimeout(()=>{if(player===event.target)pickRandom()},1200);
+      }
+     }catch(e){setStatus('影片清單暫時無法載入，請到 YouTube 頻道觀看。')}
+    },
+    onError:()=>setStatus('這部影片目前無法嵌入播放，請按「換一部」或前往 YouTube。')
+   }
+  });
+ }
+ function loadApi(){
+  if(window.YT&&window.YT.Player){createPlayer();return}
+  if(loadingApi)return;
+  loadingApi=true;
+  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+  const previous=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{if(typeof previous==='function')previous();createPlayer()};
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#nextVod')){e.preventDefault();pickRandom()}
+ },true);
+ const observer=new MutationObserver(()=>{
+  const el=document.getElementById('randomVodPlayer');
+  if(el&&el!==playerElement)loadApi();
+  if(!el&&player){try{player.destroy()}catch(e){}player=null;playerElement=null;ready=false}
+ });
+ observer.observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
+ if(document.getElementById('randomVodPlayer'))loadApi();
 })();
 </script>
 
