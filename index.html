@@ -231,10 +231,10 @@ const PAGES={
  return `<div class="center"><h2>撕開卡包，收集菓花</h2><button class="pack" data-draw="1" aria-label="撕開卡包">${PACK_IMG?`<img src="${PACK_IMG}" alt="">`:svg('flower')}<b>菓花</b><small>VOL.01 ・ ${CARDS.length} 種</small></button>
  <button class="main big" data-draw="1">撕開卡包 ・ 免費</button><div class="two"><button data-draw="10" ${can('10')?'':'disabled'}>10 連抽<br><small>100 點・第 10 張 R 以上</small></button>${SPECIAL.map(([k,n,p])=>`<button data-draw="${k}" ${can(k)?'':'disabled'}>${n}<br><small>${p} 點</small></button>`).join('')}</div>
  <p>圖鑑 ${count()} / ${CARDS.length}</p>${bar(count(),CARDS.length)}
- <section class="vod-panel"><h3>✦ 菓花的直播選播 ✦</h3><div class="vod-frame"><iframe id="randomVod" src="https://www.youtube-nocookie.com/embed/utS9n6McP_I?rel=0" title="菓花直播 VOD" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="vod-meta"><span>《捉刀》#1 捕快？</span><a href="https://www.youtube.com/watch?v=utS9n6McP_I" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a></div><small>精選菓花實況 VOD；目前先放入已查證的影片，之後可擴充隨機片單。</small></section>
+ <section class="vod-panel"><h3>✦ 菓花的直播選播 ✦</h3><div class="vod-frame"><div id="randomVodPlayer"></div></div><div class="vod-meta"><span id="vodStatus">正在載入菓花的公開影片清單…</span><a id="vodOpen" href="https://www.youtube.com/@kahana_VT/videos" target="_blank" rel="noopener">瀏覽全部 VOD ↗</a></div><div class="vod-actions"><button type="button" id="nextVod">↻ 換一部</button></div><small>每次開啟頁面會隨機挑選一部公開影片；也可以按「換一部」重新抽選。影片播放清單由 YouTube 頻道提供。</small></section>
  <div class="row">${[['full','完整演出'],['sr','僅 SR 以上'],['skip','快速跳過']].map(([k,n])=>`<button data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div></div>
  <div class="panel"><b>機率與點數</b><table><tr><th>稀有度</th><th>機率</th><th>分解可得</th><th>種類</th></tr>${order.map(r=>`<tr><td><span class="tag ${r}">${r}</span></td><td>${RARITY[r].rate}%</td><td>${RARITY[r].pt}</td><td>${total(r)}</td></tr>`).join('')}</table><small>重複卡不會自動轉點；請到卡片詳細資料手動分解。保底抽只在符合條件的稀有度中依比例抽出。</small><hr><b>點數獲取與消耗</b><ul class="rules"><li>免費單抽：0 點。</li><li>10 連抽：消耗 100 點。</li><li>新卡確定：消耗 500 點。</li><li>SR 以上確定：消耗 200 點。</li><li>SSR 以上確定：消耗 300 點。</li><li>分解重複卡：依稀有度取得點數，最後 1 張不可分解。</li><li>完成成就：領取成就頁面標示的點數獎勵。</li><li>限界突破：消耗 1 張同名卡，不會返還點數。</li></ul><small>抽卡獲得重複卡不會自動轉點；請自行選擇保留、突破或分解。同一張卡不能同時用於兩種操作。</small></div>`},
-'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" value="0" data-batch-id="${c.id}"></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
+'分解'(){const owned=CARDS.filter(c=>(S.own[c.id]||0)>1);const possible=owned.reduce((n,c)=>n+S.own[c.id]-1,0);return `<h2>卡片分解</h2><div class="panel"><b>批次分解</b><p>可一次選擇多張卡片分解。每張依稀有度取得點數；每種卡片至少保留最後 1 張。</p><p>目前點數：<b>${S.pts}</b>　可分解總數：<b>${possible}</b></p><div class="batch-list">${owned.map(c=>`<div class="batch-item"><div class="batch-card">${mini(c,`×${S.own[c.id]}`)}</div><div class="batch-info"><b>${c.name}</b><small>${c.r}・每張 +${RARITY[c.r].pt} 點</small><label>分解數量 <span class="qty-control"><button type="button" data-qty="-1" data-target="${c.id}" aria-label="減少數量">−</button><input class="batch-qty" type="number" inputmode="numeric" min="0" max="${S.own[c.id]-1}" step="1" value="0" data-batch-id="${c.id}"><button type="button" data-qty="1" data-target="${c.id}" aria-label="增加數量">＋</button></span></label><small>最多 ${S.own[c.id]-1} 張（保留 1 張）</small></div></div>`).join('')}</div><button class="main big" data-act="batch-dismantle" ${possible?'':'disabled'}>確認批次分解</button><small>數量填 0 代表不分解；確認後才會扣除卡片並增加點數。</small></div>`},
 '圖鑑'(){return `<h2>圖鑑 ${count()} / ${CARDS.length}</h2>${bar(count(),CARDS.length)}<div class="chips">${['全部',...order].map(r=>`<button data-filter="${r}" aria-pressed="${filter===r}">${r} ${count(r==='全部'?'':r)}/${total(r==='全部'?'':r)}</button>`).join('')}</div>
  <div class="tools"><select id="state" aria-label="狀態">${[['all','全部狀態'],['own','已收集'],['miss','未收集'],['dup','可突破'],['fav','我的收藏']].map(([k,n])=>`<option value="${k}" ${state===k?'selected':''}>${n}</option>`).join('')}</select><input id="q" placeholder="搜尋卡名或編號" aria-label="搜尋" value="${q.replace(/[&"<]/g,'')}"></div><div class="grid" id="grid">${list()}</div>`},
 '成就'(){const n=ACH.filter(a=>S.got[a[0]]).length;return `<h2>成就 ${n} / ${ACH.length}</h2>${bar(n,ACH.length)}${ACH.map(([name,d,v,m,p])=>{const done=S.got[name],ready=!done&&v()>=m;return `<div class="panel ach"><div><b>${done?'✓ ':''}${name}</b><br>${d}${done?'':`<br>${bar(Math.min(v(),m),m)}<small>${Math.min(v(),m)} / ${m}</small>`}</div><div class="center">+${p} 點<br>${ready?`<button class="main" data-claim="${name}">領取</button>`:done?'<small>已領取</small>':''}</div></div>`}).join('')}`},
@@ -242,11 +242,11 @@ const PAGES={
 const can=k=>{if(k==='10')return S.pts>=100;const s=SPECIAL.find(x=>x[0]===k);return !s||(S.pts>=s[2]&&!(k==='new'&&count()===CARDS.length))};
 function render(){const ready=ACH.some(a=>!S.got[a[0]]&&a[2]()>=a[3]);$('#nav').innerHTML=Object.keys(PAGES).map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${k}${k==='成就'&&ready?' ●':''}</button>`).join('');view.innerHTML=PAGES[tab]();save()}
 
-function detail(id){const c=CARDS.find(c=>c.id===id);if(!c)return;const l=S.lb[id]||0,spare=Math.max(0,(S.own[id]||0)-1),f=frame(c),max=l>=maxLB(c),canDismantle=(S.own[id]||0)>1;
- dlg.innerHTML=`<div style="position:sticky;top:0;z-index:2;text-align:right;height:0"><button data-act="close" aria-label="關閉">✕</button></div><div style="padding-top:44px">${full(c,'',original?c.r:f)}</div><div class="stats" style="margin-top:12px"><div>持有<b>${S.own[id]||0} 張</b></div><div>可用同名卡<b>${spare} 張</b></div><div>目前卡框<b>${f}</b></div></div>
+let activeCardId=null;function detail(id){const c=CARDS.find(c=>c.id===id);if(!c)return;activeCardId=id;const l=S.lb[id]||0,spare=Math.max(0,(S.own[id]||0)-1),f=frame(c),max=l>=maxLB(c),canDismantle=(S.own[id]||0)>1;
+ dlg.innerHTML=`<div class="detail-toolbar"><button data-card-nav="-1" aria-label="上一張">‹ 上一張</button><span>${CARDS.findIndex(x=>x.id===id)+1} / ${CARDS.length}</span><button data-card-nav="1" aria-label="下一張">下一張 ›</button><button data-act="close" aria-label="關閉">✕</button></div><div style="padding-top:8px">${full(c,'',original?c.r:f)}</div><div class="stats" style="margin-top:12px"><div>持有<b>${S.own[id]||0} 張</b></div><div>可用同名卡<b>${spare} 張</b></div><div>目前卡框<b>${f}</b></div></div>
  ${l?`<div class="row" style="margin-top:8px"><button data-look="0" data-card="${id}" aria-pressed="${!original}">升階特效</button><button data-look="1" data-card="${id}" aria-pressed="${original}">原版卡面</button></div>`:''}
  <div class="panel center"><b>限界突破</b><br><small>消耗 1 張同名卡，卡框升 1 階。機率與圖鑑稀有度不變。</small><div class="ladder">${LADDER.map((r,i)=>`<span class="${r} ${i>=LADDER.indexOf(c.r)&&i<=LADDER.indexOf(f)?'on':''}">${r}</span>`).join('')}</div>${max?'已達 XR':`<button class="main" data-lb="${id}" ${spare>0?'':'disabled'}>突破 → ${LADDER[LADDER.indexOf(f)+1]}</button>`}</div>
- <div class="panel center"><b>卡片分解</b><br><small>分解 1 張可獲得 ${RARITY[c.r].pt} 點；最後 1 張不可分解。</small><br><button data-dismantle="${id}" ${canDismantle?'':'disabled'}>分解 1 張（+${RARITY[c.r].pt} 點）</button></div>
+ <div class="panel center"><b>卡片分解</b><br><small>每張可獲得 ${RARITY[c.r].pt} 點；至少保留最後 1 張。</small><div class="qty-control detail-qty"><button type="button" data-qty="-1" data-target="detail-${id}" aria-label="減少數量">−</button><input id="detail-qty-${id}" class="detail-qty-input" type="number" inputmode="numeric" min="0" max="${Math.max(0,(S.own[id]||0)-1)}" step="1" value="${canDismantle?1:0}"><button type="button" data-qty="1" data-target="detail-${id}" aria-label="增加數量">＋</button></div><button data-dismantle="${id}" ${canDismantle?'':'disabled'}>確認分解</button></div>
  <div class="row" style="margin-top:10px"><button data-img="${id}">存卡圖</button>${share(c)}<button data-fav="${id}" aria-pressed="${!!S.fav[id]}">${S.fav[id]?'♥ 已收藏':'♡ 收藏'}</button></div><div id="shot" class="center" role="status"></div>`;
  if(!dlg.open)dlg.showModal()}
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
@@ -269,6 +269,8 @@ document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')resetTilt(e
 document.addEventListener('pointercancel',resetTilt);
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.qty){const input=d.target.startsWith('detail-')?document.querySelector('#detail-qty-'+d.target.slice(7)):document.querySelector(`.batch-qty[data-batch-id="${d.target}"]`);if(input){const min=Number(input.min)||0,max=Number(input.max)||999999;input.value=Math.max(min,Math.min(max,(Number(input.value)||0)+Number(d.qty)));input.dispatchEvent(new Event('change',{bubbles:true}));}return}
+ if(d.cardNav){const idx=CARDS.findIndex(c=>c.id===activeCardId);const next=(idx+Number(d.cardNav)+CARDS.length)%CARDS.length;detail(CARDS[next].id);return}
  if(d.tab){tab=d.tab;result=null;render();scrollTo(0,0)}
  else if(d.draw)draw(d.draw)
  else if(d.mode){S.mode=d.mode;render()}
@@ -277,7 +279,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.id){original=false;detail(d.id)}
  else if(d.look){original=d.look==='1';detail(d.card)}
  else if(d.lb){const c=CARDS.find(c=>c.id===d.lb),l=S.lb[c.id]||0;if(c&&l<maxLB(c)&&(S.own[c.id]||0)>1){S.own[c.id]--;S.lb[c.id]=l+1;save();original=false;beep(2);render();detail(c.id)}}
- else if(d.dismantle){const c=CARDS.find(c=>c.id===d.dismantle);if(c&&(S.own[c.id]||0)>1&&confirm(`確定分解「${c.name}」1 張？將獲得 ${RARITY[c.r].pt} 點。`)){S.own[c.id]--;S.pts+=RARITY[c.r].pt;save();render();detail(c.id)}}
+ else if(d.dismantle){const c=CARDS.find(c=>c.id===d.dismantle),input=document.querySelector(`#detail-qty-${d.dismantle}`),max=Math.max(0,(S.own[d.dismantle]||0)-1),qty=Math.max(0,Math.min(max,Math.floor(Number(input?.value)||0)));if(c&&qty>0&&confirm(`確定分解「${c.name}」${qty} 張？將獲得 ${qty*RARITY[c.r].pt} 點，並保留最後 1 張。`)){S.own[c.id]-=qty;S.pts+=qty*RARITY[c.r].pt;save();render();detail(c.id)}}
  else if(d.fav){S.fav[d.fav]?delete S.fav[d.fav]:S.fav[d.fav]=1;render();detail(d.fav)}
  else if(d.img)cardImage(d.img)
  else if(d.act==='batch-dismantle'){const fields=[...document.querySelectorAll('.batch-qty')];let chosen=[],points=0,total=0;for(const input of fields){const id=input.dataset.batchId,c=CARDS.find(x=>x.id===id),max=Math.max(0,(S.own[id]||0)-1),qty=Math.floor(Number(input.value)||0);if(!c||qty<0||qty>max){alert('分解數量超出可分解範圍，請重新確認。');return}if(qty){chosen.push({c,qty});points+=qty*RARITY[c.r].pt;total+=qty}}if(!total){alert('請先輸入要分解的數量。');return}const summary=chosen.map(x=>`${x.c.name} ×${x.qty}`).join('、');if(confirm(`確定批次分解 ${total} 張卡片？\n${summary}\n將獲得 ${points} 點。\n每種卡片至少保留 1 張。`)){for(const x of chosen)S.own[x.c.id]-=x.qty;S.pts+=points;save();render()}}
@@ -456,6 +458,178 @@ button:hover:not(:disabled){
 }
 @media(prefers-reduced-motion:reduce){.pack[class*="glow-"]{animation:none}}
 </style>
+
+
+<style id="kahana-mobile-usability-rarity">
+/* Compact header: prevent the sound control from pushing the whole page sideways */
+header{min-width:0;padding-inline:12px;gap:8px}
+header h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#snd{flex:0 0 42px;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:19px;line-height:1;border:1px solid #d7c7a6;background:linear-gradient(145deg,#fffefa,#eaf0ef);box-shadow:0 3px 9px #263b5918}
+#snd[aria-pressed="true"]{background:linear-gradient(145deg,#fffefa,#e4f1ec)}
+/* Distinct card treatments by rarity */
+.card.N{--rarity-edge:#b7c5d2;--rarity-glow:#b7c5d255}
+.card.R{--rarity-edge:#62b9bd;--rarity-glow:#62b9bd66}
+.card.SR{--rarity-edge:#9c83d1;--rarity-glow:#a88bdf88}
+.card.SSR{--rarity-edge:#c99a42;--rarity-glow:#e1b65a99}
+.card.UR{--rarity-edge:#d66b86;--rarity-glow:#e47f9b99}
+.card.LR{--rarity-edge:#a78a55;--rarity-glow:#f0d58caa}
+.card.XR{--rarity-edge:#6faecb;--rarity-glow:#a8e1ffcc}
+.card{border:2px solid var(--rarity-edge,#c9ad78);box-shadow:0 7px 14px #253b5a24,0 0 10px var(--rarity-glow,#c9ad7844),inset 0 0 0 1px #fff,inset 0 0 0 3px #ffffff88}
+.card .in{border-color:color-mix(in srgb,var(--rarity-edge,#c9ad78) 75%,white)}
+.card .tag{border-color:var(--rarity-edge,#c9ad78);color:color-mix(in srgb,var(--rarity-edge,#c9ad78) 75%,#263b59);background:linear-gradient(145deg,#fff,#fff 45%,color-mix(in srgb,var(--rarity-edge,#c9ad78) 16%,white))}
+.ten .card{padding:3px}
+.ten .card .brand-mark{display:flex;left:5px;bottom:4px;gap:2px;font-size:6px;letter-spacing:.02em}
+.ten .card .brand-mark img,.ten .card .brand-mark .brand-fallback{width:9px;height:9px;font-size:6px}
+.ten .card .brand-mark span:last-child{display:none}
+.ten .card .in{padding-bottom:18px}
+.ten .card .art{border-color:var(--rarity-edge,#c9ad78);box-shadow:0 0 0 1px #fff,0 0 8px var(--rarity-glow,#c9ad7844)}
+.ten .card.N{box-shadow:0 2px 7px #263b5920,inset 0 0 0 1px #fff}
+.ten .card.R{box-shadow:0 2px 8px #263b5920,0 0 7px #62b9bd88,inset 0 0 0 1px #fff}
+.ten .card.SR{box-shadow:0 2px 8px #263b5920,0 0 10px #a88bdf99,inset 0 0 0 1px #fff}
+.ten .card.SSR{box-shadow:0 2px 8px #263b5920,0 0 12px #e1b65aaa,inset 0 0 0 1px #fff}
+.ten .card.UR{box-shadow:0 2px 8px #263b5920,0 0 14px #e47f9bcc,inset 0 0 0 1px #fff}
+.ten .card.LR{box-shadow:0 2px 8px #263b5920,0 0 16px #f0d58ccc,inset 0 0 0 1px #fff}
+.ten .card.XR{box-shadow:0 2px 8px #263b5920,0 0 18px #a8e1ff,inset 0 0 0 1px #fff}
+/* Keep logo on standard cards, but remove it from compact ten-pull tiles to avoid covering art */
+.qty-control{display:inline-flex;align-items:center;gap:5px;margin:5px auto}
+.qty-control button{width:38px;height:38px;padding:0;border-radius:10px;font-size:21px;line-height:1}
+.qty-control input{width:64px;text-align:center;border-radius:10px;padding:7px 4px;appearance:auto;-moz-appearance:number-input}
+.detail-qty{display:flex;justify-content:center}
+.detail-qty-input{width:72px}
+.batch-qty{width:68px}
+.detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px;position:sticky;top:0;z-index:4;padding:4px 0 8px;background:linear-gradient(180deg,var(--cream),#fae3d9dd)}
+.detail-toolbar button{padding:6px 9px;font-size:13px}
+#dlg{width:min(420px,96vw);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#dlg .card.full{max-width:320px;margin:0 auto}
+.batch-info label{flex-wrap:wrap}
+.batch-item{grid-template-columns:84px minmax(0,1fr)}
+.batch-card .card{max-width:84px}
+@media(max-width:420px){
+ .wrap{padding-left:12px;padding-right:12px}
+ header{gap:6px}
+ header h1{font-size:clamp(14px,4vw,18px)}
+ .ten{gap:5px}
+ .ten .card .brand-mark{display:flex!important}
+}
+</style>
+
+
+<script id="kahana-touch-gestures">
+(()=>{
+ const dialog=document.getElementById('dlg');
+ let sx=0,sy=0,packStart=null,suppressPackClick=false;
+ dialog.addEventListener('touchstart',e=>{if(!e.touches.length)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ dialog.addEventListener('touchend',e=>{
+  if(!e.changedTouches.length)return;
+  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){
+   const idx=CARDS.findIndex(c=>c.id===activeCardId);
+   if(idx>=0)detail(CARDS[(idx+(dx<0?1:-1)+CARDS.length)%CARDS.length].id);
+  }
+ },{passive:true});
+ document.addEventListener('pointerdown',e=>{
+  const p=e.target.closest('.pack[data-draw]');
+  if(p)packStart={x:e.clientX,y:e.clientY,p};
+ });
+ document.addEventListener('pointerup',e=>{
+  if(!packStart)return;
+  const dx=e.clientX-packStart.x,dy=e.clientY-packStart.y,p=packStart.p;packStart=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)){
+   suppressPackClick=true;p.classList.add('swiped-open');draw(p.dataset.draw||'1');
+   setTimeout(()=>{suppressPackClick=false;p.classList.remove('swiped-open')},500);
+  }
+ });
+ document.addEventListener('click',e=>{
+  if(suppressPackClick&&e.target.closest('.pack[data-draw]')){e.preventDefault();e.stopImmediatePropagation();suppressPackClick=false}
+ },true);
+})();
+</script>
+
+
+<style id="kahana-random-vod-style">
+#randomVodPlayer{position:absolute;inset:0;width:100%;height:100%}
+#randomVodPlayer iframe{width:100%;height:100%;border:0}
+.vod-actions{display:flex;justify-content:center;margin-top:10px}
+#nextVod{min-width:132px;border-radius:999px;padding:7px 20px;background:linear-gradient(120deg,#355d92,#8aa9b9 55%,#d7aab5);color:#fff;border:1px solid #fff;box-shadow:0 5px 13px #355d9228}
+#nextVod:disabled{opacity:.55}
+</style>
+
+
+<script id="kahana-random-vod-engine">
+(()=>{
+ const CHANNEL_UPLOADS='UU2tsAkMkZHYud8fmLzT240Q';
+ let player=null,playerElement=null,ready=false,loadingApi=false;
+ const status=()=>document.getElementById('vodStatus');
+ const button=()=>document.getElementById('nextVod');
+ function setStatus(t){const el=status();if(el)el.textContent=t}
+ function pickRandom(){
+  if(!player||!ready)return;
+  try{
+   const list=player.getPlaylist()||[];
+   if(!list.length){setStatus('目前無法讀取影片清單，請到 YouTube 頻道觀看。');return}
+   const current=player.getPlaylistIndex();
+   let index=Math.floor(Math.random()*list.length);
+   if(list.length>1&&index===current)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
+   player.playVideoAt(index);
+   setStatus('已隨機挑選一部菓花公開影片');
+   const b=button();if(b)b.disabled=false;
+  }catch(e){setStatus('影片清單暫時無法載入，請稍後再試。')}
+ }
+ window.kahanaNextVod=pickRandom;
+ function createPlayer(){
+  const el=document.getElementById('randomVodPlayer');
+  if(!el||!window.YT||!YT.Player)return;
+  if(player&&playerElement===el)return;
+  if(player){try{player.destroy()}catch(e){}player=null}
+  playerElement=el;ready=false;
+  const b=button();if(b)b.disabled=true;
+  player=new YT.Player(el,{
+   host:'https://www.youtube-nocookie.com',
+   width:'100%',height:'100%',
+   playerVars:{listType:'playlist',list:CHANNEL_UPLOADS,rel:0,playsinline:1,origin:location.origin},
+   events:{
+    onReady:(event)=>{
+     ready=true;
+     try{
+      event.target.setShuffle(true);
+      event.target.setLoop(true);
+      const list=event.target.getPlaylist()||[];
+      if(list.length){
+       let index=Math.floor(Math.random()*list.length);
+       event.target.playVideoAt(index);
+       setStatus('已隨機挑選一部菓花公開影片');
+       const b=button();if(b)b.disabled=false;
+      }else{
+       setStatus('正在取得頻道影片清單…');
+       setTimeout(()=>{if(player===event.target)pickRandom()},1200);
+      }
+     }catch(e){setStatus('影片清單暫時無法載入，請到 YouTube 頻道觀看。')}
+    },
+    onError:()=>setStatus('這部影片目前無法嵌入播放，請按「換一部」或前往 YouTube。')
+   }
+  });
+ }
+ function loadApi(){
+  if(window.YT&&window.YT.Player){createPlayer();return}
+  if(loadingApi)return;
+  loadingApi=true;
+  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+  const previous=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{if(typeof previous==='function')previous();createPlayer()};
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#nextVod')){e.preventDefault();pickRandom()}
+ },true);
+ const observer=new MutationObserver(()=>{
+  const el=document.getElementById('randomVodPlayer');
+  if(el&&el!==playerElement)loadApi();
+  if(!el&&player){try{player.destroy()}catch(e){}player=null;playerElement=null;ready=false}
+ });
+ observer.observe(document.getElementById('view')||document.body,{childList:true,subtree:true});
+ if(document.getElementById('randomVodPlayer'))loadApi();
+})();
+</script>
 
 </body>
 </html>
